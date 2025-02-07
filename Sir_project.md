@@ -286,3 +286,32 @@ Facilitate withdrawals of funds by the buyer from his Virtual Account to his per
    - The system records the transaction and issues a share certificate or equivalent proof of ownership.  
    - A confirmation email is sent to the user.  
 6. A share certificate is added to the Buyer’s Self-Service account.  
+***
+## UC 14-2: Demonstration of Information Related to Property or Project, Including Status  
+**Actor(s):** Buyer, System  
+
+<ins>**Preconditions**:</ins>  
+1. The Buyer is logged in.  
+2. UC 14-1: Purchase Shares of Property or Project Stage YY from Token "Treasury" in Self-Service.  
+3. The Self-Service has the relevant property/project information.  
+
+<ins>**Postconditions**:</ins>  
+1. The Buyer successfully views comprehensive information about a property or project.  
+2. The system presents real-time or periodic updates on project progress/status.  
+3. The user can view financial insights and share value trends (if applicable).  
+
+<ins>**Main Flow**:</ins>  
+1. The user accesses the Self-Service Portal and selects a Portfolio view.  
+2. The system retrieves and displays relevant data.  
+3. The system displays key information, including:  
+   - **General details:** Location, description, ownership structure.  
+   - **Financial data:** Investment costs, share prices, expected returns.  
+   - **Project progress:** Construction updates, timelines, milestones.  
+   - **Legal & compliance documents:** Contracts, permits, regulatory status.  
+   - **Market trends & valuation reports:** Current and projected property value.  
+4. User interacts with data:  
+   - The user can filter/view different information sections.  
+   - If updates are available, the system highlights recent changes.  
+5. User downloads reports or contracts:  
+   - The user can download legal documents, financial reports, or investment statements.  
+   - If required, the user may request manual updates or additional insights from customer support.
