@@ -137,3 +137,111 @@ To authenticate and grant access to a registered user through the Keycloak mecha
 4. A “Thank You” page is displayed.  
 5. If the KYB status is **Verified**, the user receives notification about the successful registration of the company.  
 6. If verification fails, the user receives a letter from BM with a list of additional documents (refer to UC 42-1: Buyer’s KYC/AML/Fraud Prevention).
+***  
+# Block 13: Money Transactions and Monitoring (Self-Service)  
+
+## UC 13-1: Manual Money Transaction to Platform  
+**Actor(s):** Buyer, System, BM Administrator  
+
+<ins>**Preconditions**:</ins>  
+1. The Buyer’s Virtual Account is registered and has a unique reference ID (as per UC 12-1: Buyer Onboarding, UC 32-1: Support for Buyer Onboarding).  
+2. The system provides manual payment instructions instead of an automated payment gateway.  
+3. The platform supports manual bank transfers or other offline payment methods.  
+4. The BM administrator is responsible for verifying payments and updating user accounts.  
+
+<ins>**Postconditions**:</ins>  
+1. The user receives detailed instructions on how to transfer money to the platform manually.  
+2. The user initiates the manual transaction outside the platform (e.g., via a bank).  
+3. An administrator verifies the transaction and manually updates the user’s balance.  
+4. The ledger is updated with records.  
+
+<ins>**Main Flow**:</ins>  
+1. The user navigates to the Money Transactions section in the self-service portal.  
+2. The system displays manual payment instructions, including:  
+   - Bank account details for transfer  
+   - Reference ID that must be included in the payment  
+3. The user completes the payment manually.  
+4. After BM approves and updates the user’s balance in the system, the ledger is updated with records.  
+5. The system updates the user’s account balance in Self-Service.  
+
+***  
+
+## UC 13-3: Transactions Statement Without Filtering  
+**Actor(s):** Buyer, System (Platform)  
+
+<ins>**Goal**:</ins>  
+Provide the buyer with a consolidated transactions statement showing all money inflows and outflows, acquisitions, rental income, sale income, and platform fees.  
+
+<ins>**Preconditions**:</ins>  
+1. The buyer must have an active account on the platform (as per UC 12-1: Buyer Onboarding).  
+2. The system must have recorded financial transactions associated with the buyer’s Virtual Account.  
+3. The buyer must have access to the transaction history page or statement feature in his Self-Service.  
+
+<ins>**Postconditions**:</ins>  
+1. The buyer receives a detailed, unfiltered list of all transactions in his Virtual Account.  
+2. The statement reflects accurate and up-to-date information for all transaction categories.  
+
+<ins>**Main Flow**:</ins>  
+1. The buyer logs into his account and navigates to the Transaction Statement page.  
+2. The system retrieves all transactions related to the buyer, including:  
+   - **Inflow Transactions:**  
+     - Rental income received.  
+     - Sale income from sold properties.  
+   - **Outflow Transactions:**  
+     - Acquisitions of property shares.  
+     - Platform fees and charges.  
+     - Withdrawals from the platform.  
+3. The system displays the full list of transactions in chronological order, including:  
+   - Transaction date.  
+   - Description (e.g., "Rental Income," "Property Acquisition").  
+   - Amount (positive or negative).  
+   - Balance after each transaction.  
+4. The buyer can download the statement in a standard format (e.g., PDF or CSV) if needed.  
+
+***  
+
+## UC 13-5: Buyer Receives Income on the Platform from Rent  
+**Actor(s):** Buyer, System (Platform)  
+
+<ins>**Goal**:</ins>  
+Ensure the buyer receives rental income from his property shares into his platform account.  
+
+<ins>**Preconditions**:</ins>  
+1. UC 13-1: Money Transaction to Platform.  
+2. UC 33-5: Change of Ownership with Principle "Token vs Money".  
+3. The buyer must own shares in one or more properties generating rental income.  
+4. The property must have generated income for the relevant period (e.g., monthly or quarterly).  
+5. The platform must calculate the buyer’s share of rental income based on his token’s amount (ownership percentage, proportion).  
+
+<ins>**Postconditions**:</ins>  
+1. UC 33-15: Rental Income Distribution to Token Owners.  
+2. The buyer/token owner receives his share of rental income as a credit to his platform’s Virtual Account.  
+3. The transaction is recorded in the buyer’s transaction history.  
+4. The ledger is updated with distribution records.  
+
+<ins>**Main Flow**:</ins>  
+1. The buyer logs into his account and navigates to the Transaction Statement page.  
+2. The buyer sees the rental income for each property.  
+3. The buyer sees a transaction record with the following details:  
+   - Transaction date.  
+   - Property name.  
+   - Description (e.g., “Rental Income for Property A”).  
+   - Amount credited to the account.  
+
+***  
+
+## UC 13-7: Money Transfer from Platform's Account to Buyer's Bank Account (EUR or USD)  
+**Actor(s):** Buyer, BM, Financial Institution, Platform  
+
+<ins>**Goal**:</ins>  
+Facilitate withdrawals of funds by the buyer from his Virtual Account to his personal bank account.  
+
+<ins>**Preconditions**:</ins>  
+1. UC 13-1: Money Transaction to Platform.  
+2. The buyer must have sufficient funds in his platform’s Virtual Account.  
+3. The buyer must have provided a valid EUR/USD bank account for withdrawals.  
+
+<ins>**Postconditions**:</ins>  
+1. The funds are transferred to the buyer’s bank account.  
+2. The ledger is updated with records.  
+3. Information of a transfer can be seen in a statement (as per UC
