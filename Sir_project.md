@@ -72,3 +72,68 @@ To authenticate and grant access to a registered user through the Keycloak mecha
    - **Social Login (SSO):** Buttons like "Sign in with Google", "Sign in with Facebook", or “Sign in with Apple”.  
 3. The user decides how to proceed between the manual and social login options.
 
+***
+# Use Cases for Buyer Onboarding  
+
+## UC 12-1: Individual Onboarding as a Buyer  
+**Actor(s):** Buyer (Individual or Company Representative), System, Keycloak, KYC/KYB Provider  
+
+<ins>**Preconditions**:</ins>  
+1. The user enters the platform's KYC form.  
+2. The platform must be integrated with a KYC/KYB provider (e.g., Trulioo, Jumio, or Sumsub) to handle identity and document verification.  
+
+<ins>**Postconditions**:</ins>  
+1. The registered user is verified as a Buyer, and the Virtual Account is successfully created.  
+2. Agreement acceptance is logged.  
+3. The Buyer is allowed to send money to the platform.  
+4. The Buyer gains access to buyer-specific features (e.g., Virtual Account statement, Platform’s IBAN, or features TBD).  
+
+<ins>**Main Flow**:</ins>  
+1. The registered user selects the “Register as Buyer” option.  
+2. The user provides personal details:  
+   - First Name  
+   - Middle Name (optional)  
+   - Last Name  
+   - Occupation (dropdown options: student, laborer, manager, specialist)  
+   - Date of Birth (DOB)  
+   - Citizenship  
+   - Address (street, city, state, postal code, country)  
+   - Phone Number (optionally multiple)  
+   - Messenger Type  
+   - Source of Money (e.g., salary. List to be added)  
+3. The registered user submits the form.  
+4. A “Thank You” page is displayed.  
+5. If the KYC status is **Verified**, the user receives notification about successful registration.  
+6. If verification fails, the user receives a letter from BM with a list of additional documents (refer to UC 42-1: Buyer's KYC/AML/Fraud Prevention Checks and Relationship Determination).  
+
+***  
+
+## UC 12-2: Company Onboarding as a Buyer  
+**Actor(s):** Buyer (Company, through Representative), System, Admin (for manual verification), Keycloak, KYC/KYB Provider  
+
+<ins>**Preconditions**:</ins>  
+1. The individual user is onboarded (as per UC 12-1: Individual Onboarding as a Buyer).  
+2. The platform must be integrated with a KYC/KYB provider (e.g., Trulioo, Jumio, or Sumsub) to handle identity and document verification.  
+
+<ins>**Postconditions**:</ins>  
+1. The company and its representatives are verified, and the Company's Virtual Account is successfully created.  
+2. Agreement acceptance is logged.  
+3. The user (company representative) gains access to buyer-specific features (e.g., Virtual Account statement, Platform’s IBAN, or features TBD).  
+
+<ins>**Main Flow**:</ins>  
+1. The user selects the “Add a Company as Buyer” option.  
+2. The user provides details of the company:  
+   - Name  
+   - Registration Code  
+   - Type  
+   - Date of Registration (DOR)  
+   - Representatives  
+   - Beneficial Owner  
+   - Juridical and Operational Address (street, city, state, postal code, country)  
+   - Phone Number (optionally multiple)  
+   - Email (optionally multiple)  
+   - Source of Money (details to be provided)  
+3. The user submits the form.  
+4. A “Thank You” page is displayed.  
+5. If the KYB status is **Verified**, the user receives notification about the successful registration of the company.  
+6. If verification fails, the user receives a letter from BM with a list of additional documents (refer to UC 42-1: Buyer’s KYC/AML/Fraud Prevention).
