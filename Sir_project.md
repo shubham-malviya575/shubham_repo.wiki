@@ -244,4 +244,45 @@ Facilitate withdrawals of funds by the buyer from his Virtual Account to his per
 <ins>**Postconditions**:</ins>  
 1. The funds are transferred to the buyer’s bank account.  
 2. The ledger is updated with records.  
-3. Information of a transfer can be seen in a statement (as per UC
+3. Information of a transfer can be seen in a statement (as per UC 13-3).  
+
+<ins>**Main Flow**:</ins>  
+1. The buyer selects Withdraw Funds and specifies the amount that is equal to or lower than the balance in the buyer’s Virtual Account.  
+2. The front-end displays the transfer information (as per UC 13-3).  
+3. The front-end sends a command to the core for transferring the funds to the buyer’s linked bank account.  
+
+---  
+
+# Block 14: Signing the Contract  
+
+## UC 14-1: Purchase Shares of Property or Project Stage YY from Token "Treasury" in Self-Service (Including Repurchase of Profits)  
+**Actor(s):** Buyer, System  
+
+<ins>**Preconditions**:</ins>  
+1. The Buyer is logged in.  
+2. The user has sufficient funds in their platform’s Virtual Account (as per UC 13-1: Manual Money Transaction to Platform).  
+3. The platform has available shares for purchase in the Token Treasury.  
+
+<ins>**Postconditions**:</ins>  
+1. The Buyer successfully acquires shares of a property or project.  
+2. The user receives a confirmation of ownership (or rights to ownership, TBD).  
+
+<ins>**Main Flow**:</ins>  
+1. The Buyer accesses the Self-Service Portal and navigates to a list of acquisition options.  
+2. The system displays available properties or project stages with active share offerings.  
+3. The user selects Property or Project Stage YY:  
+   - The user chooses a property or project stage they wish to invest in.  
+   - The system displays details, including:  
+     - Share price  
+     - Number of available shares  
+     - Expected returns/profit model  
+     - Contract terms  
+4. The user specifies the purchase amount:  
+   - The user inputs the number of shares they wish to purchase.  
+   - The system calculates the total cost and deducts the required amount from the Buyer’s balance.  
+5. Contract Signing & Confirmation:  
+   - The system generates a contract agreement that the Buyer must review.  
+   - The user digitally signs the contract via an electronic signature tool or accepts the terms TBD.  
+   - The system records the transaction and issues a share certificate or equivalent proof of ownership.  
+   - A confirmation email is sent to the user.  
+6. A share certificate is added to the Buyer’s Self-Service account.  
