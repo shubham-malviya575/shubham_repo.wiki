@@ -174,3 +174,56 @@
 4. The system allows BM to set a task/reminder for verifying receipt of the information or documents.  
 5. The task is saved to BM Tasks/Dashboard.  
 6. UC 32-4: Support for Buyer account updating.
+## UC 32-4: Support for Buyer Account Updating  
+
+**Actor(s):** Buyer, BM, System, Keycloak, External KYC/KYB/AML Provider  
+**Goal:** Ensure compliance by verifying the buyer’s identity, conducting fraud checks, and determining their relationship with a company.  
+
+<ins>**Preconditions**:</ins>  
+1. UC 32-3: Buyer's KYC/KYB/AML/Fraud prevention checks (compliance), determination of relationship between person and company, request for additional information in case of higher-risk Buyer and/or initial data is not enough for compliance.  
+2. UC 42-2: Manual Buyer account updating.  
+3. The system is pending for additional information from the User or External KYC/KYB/AML Provider.  
+4. The system allows updating of the user's account details and documents.  
+
+<ins>**Postconditions**:</ins>  
+1. Additional information or documents are provided to BM/Platform.  
+2. Relationship ascertaining or termination between Individual Buyer and Company Buyer (KYB).  
+3. The system updates the buyer’s profile to reflect their compliance status (e.g., “Verified Buyer” or “Rejected”).  
+
+<ins>**Main Flow**:</ins>  
+1. The system receives information or documents from the User or External KYC/KYB/AML Provider.  
+2. The system sends notification to BM for manual review.  
+3. The system enables BM to modify:  
+   - Details (e.g., KYC, KYB, AML, etc.)  
+   - The user’s status  
+   - Unflag account manually  
+   - Validates the inputs in real time.  
+4. The system saves the changes upon successful validation.  
+5. The system notifies the BM with a message: “Information has been updated successfully.”  
+6. If all flags and issues are resolved, the system assigns the Buyer role to the user.  
+
+---  
+
+## Block 33: Financial Transactions, Ledger, and Monitoring  
+
+### UC 33-1: Manual Money Transfer to Platform's Account  
+
+**Actor(s):** Buyer, Financial Institution, Platform  
+**Goal:** Allow buyers to deposit money into the platform’s account to purchase shares.  
+
+<ins>**Preconditions**:</ins>  
+1. The buyer must have an active Virtual Account on the platform (UC 12-1: Buyer Onboarding, UC 32-1: Support for Buyer onboarding).  
+2. The system provides manual payment instructions instead of an automated payment gateway.  
+3. BM is responsible for verifying payments and updating user accounts.  
+
+<ins>**Postconditions**:</ins>  
+1. The user initiates the manual transaction outside the platform (e.g., via a bank).  
+2. An administrator verifies the transaction and manually updates the user’s balance.  
+3. The buyer’s funds are credited to their platform Virtual Account.  
+4. A ledger entry records the deposit.  
+
+<ins>**Main Flow**:</ins>  
+1. The platform receives the payment from the buyer.  
+2. BM manually checks the bank account records.  
+3. If the payment matches, the BM approves and updates the user’s balance in the system.  
+4. Once approved, the system updates the Buyer’s Virtual Account balance.
