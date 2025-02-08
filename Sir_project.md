@@ -1,3 +1,4 @@
+# Block 11 User Registration (Output - validated email of user):
 ## UC 11-1 Unregistered User Registration
 _Actor(s): User, System_
 
@@ -79,7 +80,7 @@ To authenticate and grant access to a registered user through the Keycloak mecha
 
 ***
 
-# Use Cases for Buyer Onboarding  
+# Block 12 Buyer Onboarding (Output - Verified Buyer, Virtual Account created) and Moderation: 
 
 ## UC 12-1: Individual Onboarding as a Buyer  
 **Actor(s):** Buyer (Individual or Company Representative), System, Keycloak, KYC/KYB Provider  
