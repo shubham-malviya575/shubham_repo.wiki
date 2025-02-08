@@ -84,3 +84,40 @@
 2. Keycloak enables the BM to modify details (e.g., name, address, email) and validates the inputs in real-time.  
 3. Keycloak saves the changes upon successful validation.  
 4. The system updates data in User’s Self-Service (FrontEnd).
+
+*** 
+# Block 32: User Onboarding and Moderation  
+
+**NOTE:** Please check this “MUST HAVE” OF KYC/AML.  
+
+## UC 32-1: Support for Individual Buyer Onboarding  
+**Actor(s):** Buyer, System, Keycloak, External KYC/KYB/AML Provider  
+**Goal:** Automate the registration of an individual user as a Buyer (Virtual Account creation) and initial KYC/KYB/AML compliance checks.  
+
+<ins>**Preconditions**:</ins>  
+1. UC 11-2, UC 11-3: User is registered or logged in.  
+2. The user has started the Buyer’s Virtual Account creation process on the platform (UC 12-1 – Buyer Onboarding by selecting the “Register as Buyer” option).  
+3. The platform must be integrated with a KYC/KYB/AML provider (e.g., Trulioo, Jumio, or Sumsub) to handle identity and document verification.  
+
+<ins>**Postconditions**:</ins>  
+1. The Buyer is verified, and the buyer's Virtual Account is created and linked with their submitted KYC/AML documents.  
+2. The system confirms that initial compliance requirements are met.  
+3. Alternatively, the Buyer is rejected because they haven't passed the KYC/AML process.  
+
+<ins>**Main Flow**:</ins>  
+1. Buyer provides (submits the Buyer’s registration form) personal details (first_name, middle_name (optional), last_name, occupation (list of dropdown: student, labour, manager, specialist), DOB, Address (street, city, state, postal_code, country), phone number (optionally multiple), Number, Messenger (type), Source of money (salary, etc.) during the onboarding process. List will be clarified.  
+2. Keycloak sends the data to an external KYC/KYB/AML provider (e.g., Shufti Pro, Jumio) for identity verification and AML checks.  
+3. The system notifies the user of pending verification.  
+4. The external provider verifies the documents and returns the compliance status.  
+5. If verification is successful, Keycloak updates the User account and sets the KYC Status to Verified.  
+6. The system creates the buyer’s Virtual Account and grants access to buyer functionalities.  
+7. The system sends notification to the user about successful registration.  
+8. If automatic verification fails:  
+   - The system updates the user’s status.  
+   - Flags the account with unresolved issues.  
+   - In unclear cases, sends notification to BM for manual review (UC 32-3).  
+9. BackEnd: UC 32-3 Buyer's KYC/KYB/AML/Fraud prevention checks (compliance), determination of relationship between person and company, request for additional information in case of higher-risk Buyer and/or initial data is not enough for compliance.  
+10. BackOfficeManager: UC 42-1 Buyer's KYC/KYB/AML/Fraud Prevention Checks and Relationship Determination. Request additional information in case of higher-risk Buyer and/or initial data is not enough for compliance.  
+
+---  
+
