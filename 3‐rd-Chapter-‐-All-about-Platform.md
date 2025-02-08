@@ -206,7 +206,7 @@
 
 # Block 33: Financial Transactions, Ledger, and Monitoring  
 
-### UC 33-1: Manual Money Transfer to Platform's Account  
+## UC 33-1: Manual Money Transfer to Platform's Account  
 
 **Actor(s):** Buyer, Financial Institution, Platform  
 **Goal:** Allow buyers to deposit money into the platform’s account to purchase shares.  
@@ -227,7 +227,8 @@
 2. BM manually checks the bank account records.  
 3. If the payment matches, the BM approves and updates the user’s balance in the system.  
 4. Once approved, the system updates the Buyer’s Virtual Account balance.
-## UC 33-2: Money Transfer from Platform's Account to Buyer's Account (EUR or USD)  
+***
+## UC 33-2 Money transfer from platform's account to buyers account EUR or USD (UC written by AK)  
 
 **Actor(s):** Buyer, BM, Financial Institution, Platform  
 **Goal:** Facilitate withdrawals of funds by buyer from the platform to their personal bank accounts.  
