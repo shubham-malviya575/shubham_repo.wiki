@@ -173,7 +173,7 @@ To authenticate and grant access to a registered user through the Keycloak mecha
 
 ***  
 
-## UC 13-3: Transactions Statement Without Filtering  
+## UC 13-3 Transactions statement without filtering (money in / out, acquisitions rental income /sale income / platform fees).
 **Actor(s):** Buyer, System (Platform)  
 
 <ins>**Goal**:</ins>  
