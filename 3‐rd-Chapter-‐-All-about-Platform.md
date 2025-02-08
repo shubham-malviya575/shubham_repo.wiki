@@ -227,3 +227,50 @@
 2. BM manually checks the bank account records.  
 3. If the payment matches, the BM approves and updates the user’s balance in the system.  
 4. Once approved, the system updates the Buyer’s Virtual Account balance.
+## UC 33-2: Money Transfer from Platform's Account to Buyer's Account (EUR or USD)  
+
+**Actor(s):** Buyer, BM, Financial Institution, Platform  
+**Goal:** Facilitate withdrawals of funds by buyer from the platform to their personal bank accounts.  
+
+<ins>**Preconditions**:</ins>  
+1. UC 13-1; UC 33-1: Money transaction to platform.  
+2. The buyer must have sufficient funds in their platform Virtual Account.  
+3. The buyer must have provided a valid EUR/USD bank account for withdrawals.  
+
+<ins>**Postconditions**:</ins>  
+1. The funds are transferred to the buyer’s bank account.  
+2. Appropriate calculations are done.  
+3. Confirmation of funds transferred is received from the bank or from BO (Back Office).  
+4. Information of a transfer can be seen in a statement (UC 43-XX).  
+5. The ledger is updated with a withdrawal record.  
+
+<ins>**Main Flow**:</ins>  
+1. The core receives a command from the front-end to withdraw funds with a specified amount to the previously confirmed Buyer’s bank account.  
+2. The core validates that sufficient funds are available in the buyer’s Virtual Account and deducts the withdrawal amount from the Buyer’s funds.  
+3. The core sends a command to BO to transfer funds (MVP1) and to the bank to create a payment slip. In any case, payment in the bank should be separately confirmed by BM (probably, MVP2) (UC for BO to create a task for payment).  
+4. Transfer of funds is confirmed either by information received from BO (MVP1) or through an API connection with the bank (probably, MVP2).  
+5. The ledger is updated with the withdrawal details, and the buyer is notified.  
+
+---  
+
+## UC 33-4: Payments from Platform for Property, Project, or Maintenance (Facility Bills)  
+
+**Actor(s):** Platform Admin, Property Manager, Platform  
+**Goal:** Enable the platform to pay property-related expenses using funds from the platform's Internal Virtual Account.  
+
+<ins>**Preconditions**:</ins>  
+1. ! +task for BO: uploaded property.  
+2. The platform has sufficient funds allocated for property-related payments.  
+3. Payment recipients (e.g., vendors, maintenance companies) are registered in the system.  
+
+<ins>**Postconditions**:</ins>  
+1. Payments are made, and transactions are recorded in the Ledger.  
+2. Related properties or projects have their financial records updated.  
+
+<ins>**Main Flow**:</ins>  
+1. The admin initiates a payment request for property/project/maintenance expenses.  
+2. The system processes the payment using the platform’s funds.  
+3. The ledger records the transaction with:  
+   - Property/project ID.  
+   - Payment type (e.g., maintenance, facility bill).  
+   - Amount and recipient details.
