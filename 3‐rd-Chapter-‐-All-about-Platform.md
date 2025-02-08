@@ -1,6 +1,6 @@
 # Block 31: User Registration  
 
-## UC 31-1: Acquisition Options List for Unregistered Users  
+## UC 31-1 Acquisition options list, with limited access to some info, available to User (remark - after User becomes registered User he will see everything). AK checked 
 **Actor(s):** Unregistered User, System  
 **Goal:** Display a list of acquisition options with limited information to unregistered users (to spark interest and motivate registration). NB! The same page is displayed to registered users.  
 
