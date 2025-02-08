@@ -153,7 +153,7 @@
 
 ---  
 
-## UC 32-3: Buyer's KYC/KYB/AML/Fraud Prevention Checks  
+## UC 32-3 Buyer's KYC/KYB/AML/Fraud prevention checks (compliance), determination of relationship between person and company, Request of additional information in case of higher-risk Buyer and/or initial data is not enough for compliance 
 **Actor(s):** Buyer, BM, System, Keycloak, External KYC/KYB/AML Provider  
 **Goal:** Ensure compliance by verifying the buyer’s identity, conducting fraud checks, and determining their relationship with a company.  
 
