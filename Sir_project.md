@@ -260,7 +260,7 @@ Facilitate withdrawals of funds by the buyer from his Virtual Account to his per
 
 ---  
 
-# Block 14: Signing the Contract  
+# Block 14. Signing the contract (Output - signed contract, successfully acquired Share of property), Selfservice:
 
 ## UC 14-1: Purchase Shares of Property or Project Stage YY from Token "Treasury" in Self-Service (Including Repurchase of Profits)  
 **Actor(s):** Buyer, System  
