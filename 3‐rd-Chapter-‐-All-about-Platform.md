@@ -120,4 +120,57 @@
 10. BackOfficeManager: UC 42-1 Buyer's KYC/KYB/AML/Fraud Prevention Checks and Relationship Determination. Request additional information in case of higher-risk Buyer and/or initial data is not enough for compliance.  
 
 ---  
+## UC 32-2: Support for Company Buyer Onboarding  
 
+**Actor(s):** Buyer, System, Keycloak, External KYC/KYB/AML Provider  
+**Goal:** Automate the registration of the Company as a Buyer (company’s Virtual Account creation) and initial KYC/KYB/AML compliance checks.  
+
+<ins>**Preconditions**:</ins>  
+1. UC 12-1 – Individual Onboarding as a Buyer, UC 32-1: Support for Individual Buyer onboarding.  
+2. After the Individual User is onboarded, the user has started the Company registration as a Buyer (company’s Virtual Account creation process) on the platform (UC 12-2 – Company Onboarding as a Buyer) by selecting the “Register Company as Buyer” option.  
+3. The platform must be integrated with a KYC/KYB/AML provider (e.g., Trulioo, Jumio, or Sumsub) to handle identity and document verification.  
+
+<ins>**Postconditions**:</ins>  
+1. The Company is registered as a Buyer, and the Company’s buyer Virtual Account is created and linked with their submitted KYB/AML documents.  
+2. Alternatively, the Buyer is rejected because they haven't passed the KYC/AML process.  
+3. The system confirms that initial compliance requirements are met.  
+
+<ins>**Main Flow**:</ins>  
+1. The Onboarded Buyer provides (submits the registration form) company details (name, reg.code, type, DOR, representatives, beneficial owner, Juridical and Operational Address (street, city, state, postal_code, country), phone number (optionally multiple), email (optionally multiple), Source of money (..., etc.) during the Company onboarding process.  
+2. Keycloak sends the data to an external KYC/KYB/AML provider (e.g., Shufti Pro, Jumio) for company details (incl. representatives) verification and UBO (Ultimate Beneficial Owner) checks.  
+3. The system notifies the user of pending verification.  
+4. The external provider verifies the documents and returns the compliance status.  
+5. If verification is successful:  
+   - Keycloak updates the User account and sets the KYB Status to Verified.  
+   - The system creates the Company’s buyer Virtual Account and grants access to buyer functionalities.  
+   - The system sends notification to the user about successful registration.  
+6. If verification fails, the system:  
+   - Updates the user’s status.  
+   - Flags the account with unresolved issues.  
+   - Sends notification to BM for manual review.  
+7. BackEnd: UC 32-3 Buyer's KYC/KYB/AML/Fraud prevention checks (compliance), determination of relationship between person and company, request for additional information in case of higher-risk Buyer and/or initial data is not enough for compliance.  
+8. BackOfficeManager: UC 42-1 Buyer's KYC/KYB/AML/Fraud Prevention Checks and Relationship Determination. Request additional information in case of higher-risk Buyer and/or initial data is not enough for compliance.  
+
+---  
+
+## UC 32-3: Buyer's KYC/KYB/AML/Fraud Prevention Checks  
+**Actor(s):** Buyer, BM, System, Keycloak, External KYC/KYB/AML Provider  
+**Goal:** Ensure compliance by verifying the buyer’s identity, conducting fraud checks, and determining their relationship with a company.  
+
+<ins>**Preconditions**:</ins>  
+1. UC 32-1: Support for Individual Buyer onboarding.  
+2. UC 32-2: Support for Company Buyer onboarding.  
+3. Initial verification fails for higher-risk Buyer.  
+4. The system allows updating of the user's account details and documents.  
+
+<ins>**Postconditions**:</ins>  
+1. Additional information is requested manually by BM.  
+2. The system is pending for additional information from the User or External KYC/KYB/AML Provider.  
+
+<ins>**Main Flow**:</ins>  
+1. BM checks manually if data is correct and unresolved issues, verifies, or validates provided information or documents.  
+2. BM provides a list of additional information or documents to the user through the system (e.g., new link for verification through External KYC/KYB/AML Provider).  
+3. The system saves the changes.  
+4. The system allows BM to set a task/reminder for verifying receipt of the information or documents.  
+5. The task is saved to BM Tasks/Dashboard.  
+6. UC 32-4: Support for Buyer account updating.
