@@ -67,22 +67,20 @@
 
 ---  
 
-# UC 31-4: Support of Account Updates through Back-office  
-**Actor(s):** Registered User, System, Keycloak, Back-office Manager (BM)  
+## UC 31-4: Support of Account Updates through Back-office  
+**Actor(s):** Registered User, System, Keycloak, BM  
+**Goal:** Allow back-office managers (BM - MVP1) to update user account information (Note: registered users can do that in MVP2).  
 
-## Goal  
-Allow back-office managers (BM - MVP1) to update user account information. (Note: registered users can do that in MVP2).  
-
-## Preconditions  
-1. UC 31-2: Support with Keycloak for Registration or Logging in.  
+<ins>**Preconditions**:</ins>  
+1. UC 31-2: Support with Keycloak of Registration or Logging in.  
 2. UC 41-1: Manual support of account updates.  
 
-## Postconditions  
+<ins>**Postconditions**:</ins>  
 1. The user’s updated account information is validated and saved successfully.  
-2. After a successful user account update, the back-end provides updated data to the front end.  
+2. After a successful user account update, the back-end provides data to the front end.  
 
-## Main Flow  
-1. The BM navigates to the user's account settings in the Back Office (BO).  
-2. Keycloak enables the BM to modify details (e.g., name, address, email) and validates the inputs in real time.  
+<ins>**Main Flow**:</ins>  
+1. The BM navigates to the user's account settings in the back-office (BO).  
+2. Keycloak enables the BM to modify details (e.g., name, address, email) and validates the inputs in real-time.  
 3. Keycloak saves the changes upon successful validation.  
-4. The system updates data in the User’s Self-Service (Front End).
+4. The system updates data in User’s Self-Service (FrontEnd).
