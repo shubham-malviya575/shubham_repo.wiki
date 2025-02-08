@@ -204,7 +204,7 @@
 
 ---  
 
-## Block 33: Financial Transactions, Ledger, and Monitoring  
+# Block 33: Financial Transactions, Ledger, and Monitoring  
 
 ### UC 33-1: Manual Money Transfer to Platform's Account  
 
