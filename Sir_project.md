@@ -71,8 +71,11 @@ To authenticate and grant access to a registered user through the Keycloak mecha
    - **Manual Login:** A form for entering email and password.  
    - **Social Login (SSO):** Buttons like "Sign in with Google", "Sign in with Facebook", or “Sign in with Apple”.  
 3. The user decides how to proceed between the manual and social login options.
+<ins>**Mockup**:</ins>  
+![0](https://github.com/user-attachments/assets/01fcac03-991f-474a-9c31-33a346c6beea)
 
 ***
+
 # Use Cases for Buyer Onboarding  
 
 ## UC 12-1: Individual Onboarding as a Buyer  
