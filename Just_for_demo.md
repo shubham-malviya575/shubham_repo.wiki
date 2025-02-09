@@ -58,3 +58,36 @@ _Actor(s): Buyer (Individual or Company Representative), System, Keycloak, KYC/K
 4. A “Thank You” page is displayed.  
 5. If the KYC status is **Verified**, the user receives notification about successful registration.  
 6. If verification fails, the user receives a letter from BM with a list of additional documents (refer to UC 42-1: Buyer's KYC/AML/Fraud Prevention Checks and Relationship Determination).
+## UC 12-2: Company Onboarding as a Buyer  
+_Actor(s): Buyer (Company, through Representative), System, Admin (for manual verification), Keycloak, KYC/KYB Provider_  
+
+<ins>**Preconditions**:</ins>  
+\- The individual user is onboarded (as per UC 12-1: Individual Onboarding as a Buyer).  
+\- The platform must be integrated with a KYC/KYB provider (e.g., Trulioo, Jumio, or Sumsub) to handle identity and document verification.  
+
+<ins>**Postconditions**:</ins>  
+\- The company and its representatives are verified, and the Company's Virtual Account is successfully created.  
+\- Agreement acceptance is logged.  
+\- The user (company representative) gains access to buyer-specific features (e.g., Virtual Account statement, Platform’s IBAN, or features TBD).  
+
+<ins>**Main Flow**:</ins>  
+1. The user selects the “Add a Company as Buyer” option.  
+2. The user provides details of the company:  
+   - Name  
+   - Registration Code  
+   - Type  
+   - Date of Registration (DOR)  
+   - Representatives  
+   - Beneficial Owner  
+   - Juridical and Operational Address (street, city, state, postal code, country)  
+   - Phone Number (optionally multiple)  
+   - Email (optionally multiple)  
+   - Source of Money (details to be provided)  
+3. The user submits the form.  
+4. A “Thank You” page is displayed.  
+5. If the KYB status is **Verified**, the user receives notification about the successful registration of the company.  
+6. If verification fails, the user receives a letter from BM with a list of additional documents (refer to UC 42-1: Buyer’s KYC/AML/Fraud Prevention).  
+
+***  
+
+
