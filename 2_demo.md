@@ -1,6 +1,6 @@
 # Block 31: User Registration  
 
-## UC 31-1: Acquisition options list, with limited access to some info, available to User  
+## UC 31-1 Acquisition options list, with limited access to some info, available to User (remark - after User becomes registered User he will see everything). AK checked 
 _Actor(s): Unregistered User, System_  
 
 <ins>**Goal**:</ins>  
