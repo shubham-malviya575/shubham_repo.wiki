@@ -38,8 +38,8 @@ To guide unregistered users attempting to log in toward account registration thr
 <ins>**Main Flow**:</ins>   
 1. The unregistered user navigates to the system's registration page.  
 2. The front-end integrates with Keycloak and displays options for:   
-   &emsp; &emsp; &emsp; a. **Manual Registration:** A "Register" button leading to a form for entering email and password.  
-   &emsp; &emsp; &emsp; b. **Social Login (SSO):** Buttons like "Sign in with Google" or "Sign in with Facebook", or “Sign in with Apple”.  
+   &emsp; &emsp; &emsp; - **Manual Registration:** A "Register" button leading to a form for entering email and password.  
+   &emsp; &emsp; &emsp; - **Social Login (SSO):** Buttons like "Sign in with Google" or "Sign in with Facebook", or “Sign in with Apple”.  
 3. The user decides how to proceed    
 &emsp; &emsp; **Option 1:** Manual Registration with email and password   
 &emsp; &emsp; &emsp; &emsp; - The user clicks the "Register" button and is redirected to the registration form.  
