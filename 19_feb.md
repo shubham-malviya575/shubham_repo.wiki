@@ -13,20 +13,72 @@ _Actor(s): Buyer (Individual or Company Representative), System, Keycloak, KYC/K
 \- The Buyer is allowed to send money to the platform.  
 \- The Buyer gains access to buyer-specific features (e.g., Virtual Account statement, Platform’s IBAN, or features TBD).  
 
-<ins>**Main Flow**:</ins>  
-1. The registered user selects the “Register as Buyer” option.  
-2. The user provides personal details:  
-   - First Name  
-   - Middle Name (optional)  
-   - Last Name  
-   - Occupation (dropdown options: student, laborer, manager, specialist)  
-   - Date of Birth (DOB)  
-   - Citizenship  
-   - Address (street, city, state, postal code, country)  
-   - Phone Number (optionally multiple)  
-   - Messenger Type  
-   - Source of Money (e.g., salary. List to be added)  
-3. The registered user submits the form.  
-4. A “Thank You” page is displayed.  
-5. If the KYC status is **Verified**, the user receives notification about successful registration.  
-6. If verification fails, the user receives a letter from BM with a list of additional documents (refer to UC 42-1: Buyer's KYC/AML/Fraud Prevention Checks and Relationship Determination).
+### Mockup Overview  
+The Buyer Onboarding Form is divided into three steps for individuals and an additional two steps for companies.  
+
+---  
+
+## Step 1: Personal Information  
+
+### Inputs  
+1. **First Name** (Text Field – Required)  
+2. **Middle Name** (Text Field – Optional)  
+3. **Last Name** (Text Field – Required)  
+4. **Email** (Text Field – Required)  
+   - Must be a valid email format  
+   - Pre-filled but editable – Requires confirmation via email verification if changed  
+5. **Gender** (Dropdown List – Required):  
+   - Male  
+   - Female  
+   - Non-binary  
+   - Prefer not to say  
+   - Other (Selecting "Other" enables an additional text field for input)  
+6. **Date of Birth** (Date Picker/Calendar – Required)  
+   - Must be between 18 and 100 years old  
+7. **Citizenship** (Dropdown List – Required)  
+   - Select Country Code   
+---  
+
+## Step 2: Contact & Address Details  
+
+### Inputs  
+1. **Residential Address** (Google Maps Library – Required):  
+   - Street Name, Apartment/Suite, City, State, Country (Auto-filled from Google Maps Suggestions - Editable if needed)  
+   - **"Manually Enter Address"** toggle  
+2. **Phone Number** (Text Field, allows multiple entries):  
+   - **Country Code** (Dropdown List – Select Country Code)  
+   - **Mobile Number** (Text Field – Must follow the format based on the selected country code)  
+3. **Preferred Messaging App** (Dropdown List – Allows up to 3 selections – Required):  
+   - **WhatsApp**  
+     - **"Use registered phone number for WhatsApp?"** (Yes/No Toggle)  
+       - If "Yes" → Auto-fills the phone number field  
+       - If "No" → Allows user to enter a different number  
+   - **Telegram** (Requires Username Input – Text Field)  
+   - **Other** (Requires Additional Input – Text Field for App Name + Username Input if applicable)   
+---  
+
+## Step 3: Investment & Legal Details  
+
+### Inputs  
+1. **Occupation** (Dropdown List – Required):  
+   - Student  
+   - Employed  
+   - Self-Employed  
+   - Business/Entrepreneur  
+   - Retired  
+   - Unemployed  
+2. **Politically Exposed Person (PEP) Declaration** (Checkbox / Yes/No – Mandatory)  
+3. **Investor Type** (Dropdown List):  
+   - **Individual** 
+   - Company  
+     - (**Selecting "Company" activates “Role in the Company”**)  
+     - (**Selecting "Individual" activates "Source of Money"**)  
+4. **Source of Money** (Required if "Individual" is selected – Multi-Select Dropdown):  
+   - Salary/Wages  
+   - Business Income  
+   - Pension  
+   - Investments/Dividends  
+   - Rental Income  
+   - Family Support  
+   - Other (Requires Additional Input)  
+5. **Agreement Acknowledgment** (Checkbox – Accept Terms and Conditions - Mandatory)  
