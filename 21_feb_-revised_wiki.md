@@ -48,3 +48,11 @@ The Buyer Onboarding Form is divided into three steps for individuals and an add
 | Source of Money | Required if "Individual" is selected – Multi-Select Dropdown <br> - Salary/Wages  <br> - Business Income <br> - Pension  <br> -Investments/Dividends  <br> - Rental Income  <br> - Family Support <br> -  Other (Requires Additional Input) | Mandatory |
 | Agreement Acknowledgment | Checkbox <br> - Accept Terms and Conditions | Mandatory | 
  
+
+## Button: 
+"Submit the Form / Proceed with Verification" (Enabled only after required fields are completed and agreement is acknowledged.)
+## Error Messages:
+1. “This field is required” (For all mandatory fields if left blank.)
+1. “Age must be between 18 and 100.” (Validation on Date of Birth field.)
+1. “Phone number length is incorrect.” (Validation based on country-specific phone number format, if possible.)
+
