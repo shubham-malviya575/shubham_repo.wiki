@@ -32,45 +32,19 @@ The Buyer Onboarding Form is divided into three steps for individuals and an add
 ---  
 
 ## Step 2: Contact & Address Details  
-
-### Inputs  
-1. **Residential Address** (Google Maps Library – Required):  
-   - Street Name, Apartment/Suite, City, State, Country (Auto-filled from Google Maps Suggestions - Editable if needed)  
-   - **"Manually Enter Address"** toggle  
-2. **Phone Number** (Text Field, allows multiple entries):  
-   - **Country Code** (Dropdown List – Select Country Code)  
-   - **Mobile Number** (Text Field – Must follow the format based on the selected country code)  
-3. **Preferred Messaging App** (Dropdown List – Allows up to 3 selections – Required):  
-   - **WhatsApp**  
-     - **"Use registered phone number for WhatsApp?"** (Yes/No Toggle)  
-       - If "Yes" → Auto-fills the phone number field  
-       - If "No" → Allows user to enter a different number  
-   - **Telegram** (Requires Username Input – Text Field)  
-   - **Other** (Requires Additional Input – Text Field for App Name + Username Input if applicable)   
+| Input  | Allowed Values  | Mandatory/Optional |  
+|----------|----------|----------|
+|Residential Address | 1.Auto-filled from Google Maps Suggestions  <br> 2.Manually Enter Address- Street Name, Apartment/Suite, City, State, Country | Mandatory | 
+| Phone Number | Text Field, allows multiple entries <br> 1. Country Code (Dropdown List – Select Country Code) <br> 2. Mobile Number (Text Field – Must follow the format based on the selected country code) | Mandatory 
+| Preferred Messaging App | Dropdown List – Allows up to 3 selections <br> 1. WhatsApp- "Use registered phone number for WhatsApp" (Yes/No Toggle) <br> - If "Yes" → Auto-fills the phone number field <br> - If "No" → Allows user to enter a different number <br> 2. Telegram (Requires Username Input – Text Field) <br> 3. Other (Requires Additional Input – Text Field for App Name + Username Input if applicable)   | Mandatory
 ---  
 
 ## Step 3: Investment & Legal Details  
-
-### Inputs  
-1. **Occupation** (Dropdown List – Required):  
-   - Student  
-   - Employed  
-   - Self-Employed  
-   - Business/Entrepreneur  
-   - Retired  
-   - Unemployed  
-2. **Politically Exposed Person (PEP) Declaration** (Checkbox / Yes/No – Mandatory)  
-3. **Investor Type** (Dropdown List):  
-   - **Individual** 
-   - Company  
-     - (**Selecting "Company" activates “Role in the Company”**)  
-     - (**Selecting "Individual" activates "Source of Money"**)  
-4. **Source of Money** (Required if "Individual" is selected – Multi-Select Dropdown):  
-   - Salary/Wages  
-   - Business Income  
-   - Pension  
-   - Investments/Dividends  
-   - Rental Income  
-   - Family Support  
-   - Other (Requires Additional Input)  
-5. **Agreement Acknowledgment** (Checkbox – Accept Terms and Conditions - Mandatory)  
+| Input  | Allowed Values  | Mandatory/Optional |  
+|----------|----------|----------|
+| Occupation | Dropdown List <br> - Student, Employed, Self-Employed, Business/Entrepreneur, Retired, Umemployed | Mandatory |
+| Politically Exposed Person (PEP) | Checkbox <br> - Yes <br> - No | Mandatory |
+| Investor Type | Dropdown List <br> 1. Individual <br> 2. Company <br> - Selecting "Company" activates “Role in the Company" <br> - Selecting "Individual" activates "Source of Money" | Mandatory |
+| Source of Money | Required if "Individual" is selected – Multi-Select Dropdown <br> - Salary/Wages  <br> - Business Income <br> - Pension  <br> -Investments/Dividends  <br> - Rental Income  <br> - Family Support <br> -  Other (Requires Additional Input) | Mandatory |
+| Agreement Acknowledgment | Checkbox <br> - Accept Terms and Conditions | Mandatory | 
+ 
