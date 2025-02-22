@@ -56,7 +56,7 @@ _Actor(s): Buyer (Individual or Company Representative), System, Keycloak, KYC/K
 
 * Text: Document Verification Notice (informing users about verification requirements)
 * Disclaimer next to the button: “By submitting you agree to the Terms of Service. For more…
-* Button: Submit for Final Verification** 
+* Button: Submit for Final Verification
 ***
 ## UC 12-2: Company Onboarding as a Buyer  
 _Actor(s): Buyer (Company, through Representative), System, Admin (for manual verification), Keycloak, KYC/KYB Provider_  
@@ -79,17 +79,17 @@ _Actor(s): Buyer (Company, through Representative), System, Admin (for manual ve
  
 | Input  | Allowed Values  | Mandatory/Optional | Comment/Validation | 
 |----------|----------|----------|----------|
+| Role in the Company | Multi-Select Dropdown List <br>- Founder / Co-Founder <br>- CEO / Executive <br>- Board Member <br>- Authorized Representative <br>- Beneficial Owner <br>- Employee / Manager <br>- Other| Mandatory |- If the user selects "Beneficial Owner," their info is pre-filled later If the user selects another role, they can still add Beneficial Owners manually in Step 3 <br> - If user selects "Other", Requires Additional Input|
 | Company Name | Text | Mandatory |- Company names can contain letters, numbers, ampersands (&), and hyphens (-). <br> - minimum of 1 character and a maximum of 100 |
 | Registration Number | Text | Mandatory| - Registration Numbers are strictly alphanumeric <br> - minimum of 1 character and a maximum of 100 |
 | Date of Registration | Date Field | Mandatory | Select from Date Picker Dropdown|
-| Legal Form | Dropdown List: <br>- Corporation <br>- LLC <br>- Non-Profit <br>- Private <br>- Public <br>- Other | Mandatory| Selection of Other (Requires Additional Input)|
-| Industry | Dropdown list: <br>- Agriculture & Forestry/Wildlife <br>- Business & Information <br> - Construction/Utilities/Contracting <br>- Education  <br>- Finance & Insurance  <br>- Food & Hospitality  <br>- Gaming  <br>- Health & Services  <br>- Motor Vehicle  <br>- Natural Resources/Environmental <br>- Personal Services <br>- Real Estate & Housing <br>- Safety, Security & Legal <br>- Transportation <br>- Other | Mandatory | Selection of Other (Requires Additional Input)|
-| Role in the Company | Multi-Select Dropdown List <br>- Founder / Co-Founder <br>- CEO / Executive <br>- Board Member <br>- Authorized Representative <br>- Beneficial Owner <br>- Employee / Manager <br>- Other| Mandatory |- If the user selects "Beneficial Owner," their info is pre-filled later If the user selects another role, they can still add Beneficial Owners manually in Step 3 <br> - If user selects "Other", Requires Additional Input|
+| Legal Form | Dropdown List: <br>- Corporation <br>- LLC <br>- Non-Profit <br>- Private <br>- Public <br>- Other | Mandatory| Selection of Other (Requires Additional Input), Example: Other - "Government Agency"|
+| Industry | Dropdown list: <br>- Agriculture & Forestry/Wildlife <br>- Business & Information <br> - Construction/Utilities/Contracting <br>- Education  <br>- Finance & Insurance  <br>- Food & Hospitality  <br>- Gaming  <br>- Health & Services  <br>- Motor Vehicle  <br>- Natural Resources/Environmental <br>- Personal Services <br>- Real Estate & Housing <br>- Safety, Security & Legal <br>- Transportation <br>- Other | Mandatory | Selection of Other (Requires Additional Input), Example: Other - "Manufacturing & Production"|
 | Website| Text | Optional | - minimum of 1 character and a maximum of 100  <br> - Must be a **Valid URL Format** - Auto-add https://
 | Country of Incorporation | Dropdown List | Mandatory | 
 | Registered Business Address |  1. Street Name, Apartment/Suite, City, State, Country (Auto-filled - Select from **Google Maps Suggestions** - Editable if needed.) <br> 2."**Manually Enter Address**" **toggle**| Mandatory |
 | Principal Place of Business Address | **Checkbox "Same as Registered Business Address"** <br> - **If checked**, the system copies the registered business address to this field; Text Field – Required if different from Registered Address  <br> - **If unchecked**, the user is required to enter a different principal place of business address. <br>- **Principal Place of Business Address** (**Google Maps Library**): <br>- Street Name, Apartment/Suite, City, State, Country (Auto-filled - Select from Google Maps Suggestions - Editable if needed.) <br>- Manually Enter Address toggle (Allows manual input if **Google Maps** doesn’t provide the right data) | Mandatory 
-| Source of Money | Dropdown List  <br>- Operational Revenue <br>- Equity Funding <br>- Bank Loan & credit line <br>-Beneficial Owner Loan <br>- Other |Mandatory| Multiple Selections Allowed, small popup or tooltip explaining why this information is needed <br>- If Other Selected, Required Additional Input|
+| Source of Money | Dropdown List  <br>- Operational Revenue <br>- Equity Funding <br>- Bank Loan & credit line <br>-Beneficial Owner Loan <br>- Other |Mandatory| Multiple Selections Allowed, small popup or tooltip explaining why this information is needed <br>- If Other Selected, Required Additional Input, Example: Other- Grants & Subsidies|
 | Beneficial Owners | **Auto-Fill & Manual Entry Allowed:** <br>1. If the user selects "**Beneficial Owner**" from the field “**Role in the Company**”, they don’t need to enter their details again, their info is pre-filled. <br> 2. If there are **multiple Beneficial Owners**, the user can add more manually <br>-**Full Name** (Auto-filled if applicable, Otherwise Text Field - Required) <br> - **Date of Birth** (Auto-filled if applicable, Otherwise Datepicker - Required) <br>- **Citizenship** (Auto-filled if applicable, Otherwise Dropdown List – Required) <br>- **Politically Exposed Person** (Checkbox Yes/No – Mandatory, “No” pre-filled, Small popup or tooltip explaining why this information is needed.)| Mandatory| **+ Add another Beneficial Owner** (Allows multiple entries for additional owners)|
 
 ## Step 4: Last step for Company (**MVP2**)  
