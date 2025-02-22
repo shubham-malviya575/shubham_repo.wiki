@@ -13,10 +13,10 @@ _Actor(s): Buyer (Individual or Company Representative), System, Keycloak, KYC/K
 \- The Buyer is allowed to send money to the platform.  
 \- The Buyer gains access to buyer-specific features (e.g., Virtual Account statement, Platform’s IBAN, or features TBD).  
 
-### Mockup Overview  
+### Main Flow Overview:
 * Buyer Onboarding section in the Self-Service (**Divided into 4 Steps including company**)  
 * Buyer Type (**Checkbox**): Individual, Company (Selecting "Company" activates 1 more step for company details)
-* If Buyer Type = "Individual", So steps are below:
+* If **Buyer Type = "Individual"**, So steps are below:
 
 ---  
 
@@ -44,5 +44,37 @@ _Actor(s): Buyer (Individual or Company Representative), System, Keycloak, KYC/K
 | Preferred Messaging App | Dropdown List – Allows up to 3 selections <br> 1. WhatsApp- "Use registered phone number for WhatsApp" (**Yes/No Toggle**) <br> - If "Yes" → Auto-fills the phone number field <br> - If "No" → Allows user to enter a different number <br> 2. Telegram (Requires Username Input – Text Field) <br> 3. Other (Requires Additional Input – Text Field for App Name + Username Input if applicable)   | Mandatory
 | Source of Money | if "Individual" is selected – **Multi-Select Dropdown**,  small **popup or tooltip** explaining why this information is needed, Enabled only if choice of buyer type was ”Individual” <br>- Salary/Wages <br>- Business Income <br>- Pension <br> - Investments/Dividends <br>- Rental Income <br>- Family Support <br>- Other (Requires Additional Input) | Mandatory | **Other - Inheritance (example)** & 100 chars are the limit|
 | Politically Exposed Person (PEP)| **Declaration Checkbox** <br>- Yes <br>- No  <br> “No” pre-filled, **Small popup or tooltip explaining** why this information is needed | Mandatory
+***
+## UC 12-2: Company Onboarding as a Buyer  
+_Actor(s): Buyer (Company, through Representative), System, Admin (for manual verification), Keycloak, KYC/KYB Provider_  
 
+<ins>**Preconditions**:</ins>  
+\- The individual user is onboarded (as per UC 12-1: Individual Onboarding as a Buyer).  
+\- The platform must be integrated with a KYC/KYB provider (e.g., Trulioo, Jumio, or Sumsub) to handle identity and document verification.  
 
+<ins>**Postconditions**:</ins>  
+\- The company and its representatives are verified, and the Company's Virtual Account is successfully created.  
+\- Agreement acceptance is logged.  
+\- The user (company representative) gains access to buyer-specific features (e.g., Virtual Account statement, Platform’s IBAN, or features TBD).  
+
+### Main Flow Overview:   
+* Buyer Type (**Checkbox**): Individual, Company (Selecting "Company" activates 1 more step for company details)
+* If the ****buyer type is classified as "Company,"**** please complete the **two aforementioned steps** first. Following that, an additional step is outlined below:
+
+## Step 3: Company Details 
+* **Progress Bar** (3 of 4 steps, if the choice of buyer type was company)
+ 
+| Input  | Allowed Values  | Mandatory/Optional | Comment/Validation | 
+|----------|----------|----------|----------|
+| Company Name | Text | Mandatory | Length: 1-100 Character|
+| Registration Number | Text | Mandatory| Length: 1-100 Character|
+| Date of Registration | Date Field | Mandatory | Select from Date Picker Dropdown|
+| Legal Form | Dropdown List: <br>- Corporation <br>- LLC <br>- Non-Profit <br>- Private <br>- Public <br>- Other | Mandatory| Selection of Other (Requires Additional Input)|
+| Industry | Dropdown list: <br>- Agriculture & Forestry/Wildlife <br>- Business & Information <br> - Construction/Utilities/Contracting <br>- Education  <br>- Finance & Insurance  <br>- Food & Hospitality  <br>- Gaming  <br>- Health & Services  <br>- Motor Vehicle  <br>- Natural Resources/Environmental <br>- Personal Services <br>- Real Estate & Housing <br>- Safety, Security & Legal <br>- Transportation <br>- Other | Mandatory | Selection of Other (Requires Additional Input)|
+| Role in the Company | Multi-Select Dropdown List <br>- Founder / Co-Founder <br>- CEO / Executive <br>- Board Member <br>- Authorized Representative <br>- Beneficial Owner <br>- Employee / Manager <br>- Other| Mandatory |- If the user selects "Beneficial Owner," their info is pre-filled later If the user selects another role, they can still add Beneficial Owners manually in Step 3 <br> - If user selects "Other", Requires Additional Input|
+| Website| Text | Optional | - Maximum 100 Characters <br> - Must be a **Valid URL Format** - Auto-add https://
+| Country of Incorporation | Dropdown List | Mandatory | 
+| Registered Business Address |  1. Street Name, Apartment/Suite, City, State, Country (Auto-filled - Select from **Google Maps Suggestions** - Editable if needed.) <br> 2."**Manually Enter Address**" **toggle**| Mandatory |
+| Principal Place of Business Address | **Checkbox "Same as Registered Business Address"** <br> - **If checked**, the system copies the registered business address to this field; Text Field – Required if different from Registered Address  <br> - **If unchecked**, the user is required to enter a different principal place of business address. <br>- **Principal Place of Business Address** (**Google Maps Library**): <br>- Street Name, Apartment/Suite, City, State, Country (Auto-filled - Select from Google Maps Suggestions - Editable if needed.) <br>- Manually Enter Address toggle (Allows manual input if **Google Maps** doesn’t provide the right data) | Mandatory 
+| Source of Money | Dropdown List  <br>- Operational Revenue <br>- Equity Funding <br>- Bank Loan & credit line <br>-Beneficial Owner Loan <br>- Other |Mandatory| Multiple Selections Allowed, small popup or tooltip explaining why this information is needed <br>- If Other Selected, Required Additional Input|
+| Beneficial Owners | Auto-Fill & Manual Entry Allowed, If the user selects "Beneficial Owner" from the field “Role in the Company”, they don’t need to enter their details again, their info is pre-filled, If there are multiple Beneficial Owners, the user can add more manually
