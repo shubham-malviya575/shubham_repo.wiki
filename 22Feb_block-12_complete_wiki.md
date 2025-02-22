@@ -105,5 +105,6 @@ _Actor(s): Buyer (Company, through Representative), System, Admin (for manual ve
 
 * Text: Document Verification Notice (informing users about verification requirements)
 * Disclaimer next to the button: “By submitting you agree to the Terms of Service. For more…
-* Button: Submit for Final Verification** 
+* Button: Submit for Final Verification
+***
  
