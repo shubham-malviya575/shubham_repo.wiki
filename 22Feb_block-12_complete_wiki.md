@@ -14,8 +14,8 @@ _Actor(s): Buyer (Individual or Company Representative), System, Keycloak, KYC/K
 \- The Buyer gains access to buyer-specific features (e.g., Virtual Account statement, Platform’s IBAN, or features TBD).  
 
 ### Main Flow Overview:  
-* Select Buyer Type (**Checkbox**): Individual, Company
-* If the buyer type is an individual, please adhere to the following three steps for the onboarding process
+* Select Buyer Type (**Checkbox**): "Individual", "Company"
+* If the buyer type is an individual, please adhere to the following three steps for the onboarding process.
 
 ---  
 
