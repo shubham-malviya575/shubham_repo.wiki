@@ -44,6 +44,20 @@ _Actor(s): Buyer (Individual or Company Representative), System, Keycloak, KYC/K
 | Preferred Messaging App | Dropdown List – Allows up to 3 selections <br> 1. WhatsApp- "Use registered phone number for WhatsApp" (**Yes/No Toggle**) <br> - If "Yes" → Auto-fills the phone number field <br> - If "No" → Allows user to enter a different number <br> 2. Telegram (Requires Username Input – Text Field) <br> 3. Other (Requires Additional Input – Text Field for App Name + Username Input if applicable)   | Mandatory
 | Source of Money | if "Individual" is selected – **Multi-Select Dropdown**,  small **popup or tooltip** explaining why this information is needed, Enabled only if choice of buyer type was ”Individual” <br>- Salary/Wages <br>- Business Income <br>- Pension <br> - Investments/Dividends <br>- Rental Income <br>- Family Support <br>- Other (Requires Additional Input) | Mandatory | **Other - Inheritance (example)** & 100 chars are the limit|
 | Politically Exposed Person (PEP)| **Declaration Checkbox** <br>- Yes <br>- No  <br> “No” pre-filled, **Small popup or tooltip explaining** why this information is needed | Mandatory
+
+## Step 3: Last step for Individual 
+* Progress Bar (3 of 3 steps, if the choice of buyer type was Individual)
+
+* Document Upload, Including:
+
+| Input  | Allowed Values  | Mandatory/Optional |
+|----------|----------|----------|
+| Copy of Passport| JPG, PNG, PDF | Mandatory|
+| Selfie with Passport | JPG, PNG | Mandatory| 
+
+* Text: Document Verification Notice (informing users about verification requirements)
+* Disclaimer next to the button: “By submitting you agree to the Terms of Service. For more…
+* Button: Submit for Final Verification** 
 ***
 ## UC 12-2: Company Onboarding as a Buyer  
 _Actor(s): Buyer (Company, through Representative), System, Admin (for manual verification), Keycloak, KYC/KYB Provider_  
@@ -79,7 +93,7 @@ _Actor(s): Buyer (Company, through Representative), System, Admin (for manual ve
 | Source of Money | Dropdown List  <br>- Operational Revenue <br>- Equity Funding <br>- Bank Loan & credit line <br>-Beneficial Owner Loan <br>- Other |Mandatory| Multiple Selections Allowed, small popup or tooltip explaining why this information is needed <br>- If Other Selected, Required Additional Input|
 | Beneficial Owners | **Auto-Fill & Manual Entry Allowed:** <br>1. If the user selects "**Beneficial Owner**" from the field “**Role in the Company**”, they don’t need to enter their details again, their info is pre-filled. <br> 2. If there are **multiple Beneficial Owners**, the user can add more manually <br>-**Full Name** (Auto-filled if applicable, Otherwise Text Field - Required) <br> - **Date of Birth** (Auto-filled if applicable, Otherwise Datepicker - Required) <br>- **Citizenship** (Auto-filled if applicable, Otherwise Dropdown List – Required) <br>- **Politically Exposed Person** (Checkbox Yes/No – Mandatory, “No” pre-filled, Small popup or tooltip explaining why this information is needed.)| Mandatory| **+ Add another Beneficial Owner** (Allows multiple entries for additional owners)|
 
-## Step 4: Last step for Individual & Company 
+## Step 4: Last step for Company 
 * Progress Bar (4 of 4 steps, if choice of buyer type was company)
 
 * Document Upload, Including:
