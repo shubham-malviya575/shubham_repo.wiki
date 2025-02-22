@@ -13,15 +13,14 @@ _Actor(s): Buyer (Individual or Company Representative), System, Keycloak, KYC/K
 \- The Buyer is allowed to send money to the platform.  
 \- The Buyer gains access to buyer-specific features (e.g., Virtual Account statement, Platform’s IBAN, or features TBD).  
 
-### Main Flow Overview:
-* Buyer Onboarding section in the Self-Service (**Divided into 4 Steps including company**)  
-* Buyer Type (**Checkbox**): Individual, Company (Selecting "Company" activates 1 more step for company details)
-* If **Buyer Type = "Individual"**, So steps are below:
+### Main Flow Overview:  
+* Select Buyer Type (**Checkbox**): Individual, Company
+* If the buyer type is an individual, please adhere to the following three steps for the onboarding process
 
 ---  
 
 ## Step 1: Personal Information  
-* **Progress Bar** (1 of 3 or 4 steps, depending on the choice of buyer type)
+* **Progress Bar** (1 of 3 steps, When the buyer type is Individual)
   
 | Input  | Allowed Values  | Mandatory/Optional |  Comment/Validation |
 |----------|----------|----------|----------|
@@ -35,7 +34,7 @@ _Actor(s): Buyer (Individual or Company Representative), System, Keycloak, KYC/K
 | Occupation | Dropdown List: <br>- Student <br>- Employed <br>- Self Employed<br>- Business/Entrepreneur <br>- Retired <br>- Unemployed | Mandatory | 
 
 ## Step 2: Contact & Legal Details 
-* **Progress Bar** (2 of 3 or 4 steps, depending on the choice of buyer type)
+* **Progress Bar** (2 of 3 steps, When the buyer type is Individual)
  
 | Input  | Allowed Values  | Mandatory/Optional |  Comment/Validation |
 |----------|----------|----------|----------|
@@ -46,7 +45,7 @@ _Actor(s): Buyer (Individual or Company Representative), System, Keycloak, KYC/K
 | Politically Exposed Person (PEP)| **Declaration Checkbox** <br>- Yes <br>- No  <br> “No” pre-filled, **Small popup or tooltip explaining** why this information is needed | Mandatory
 
 ## Step 3: Last step for Individual 
-* Progress Bar (3 of 3 steps, if the choice of buyer type was Individual)
+* Progress Bar (3 of 3 steps, When the buyer type is Individual)
 
 * Document Upload, Including:
 
@@ -73,10 +72,10 @@ _Actor(s): Buyer (Company, through Representative), System, Admin (for manual ve
 
 ### Main Flow Overview:   
 * Buyer Type (**Checkbox**): Individual, Company (Selecting "Company" activates 1 more step for company details)
-* If the ****buyer type is classified as "Company,"**** please complete the **two aforementioned steps** first. Following that, an additional step is outlined below:
+* If the ****buyer type is classified as "Company,"**** please complete the **First two aforementioned steps of UC 12-1**. Following that, an additional step is outlined below:
 
 ## Step 3: Company Details 
-* **Progress Bar** (3 of 4 steps, if the choice of buyer type was company)
+* **Progress Bar** (3 of 4 steps, When the buyer type is Company)
  
 | Input  | Allowed Values  | Mandatory/Optional | Comment/Validation | 
 |----------|----------|----------|----------|
@@ -94,7 +93,7 @@ _Actor(s): Buyer (Company, through Representative), System, Admin (for manual ve
 | Beneficial Owners | **Auto-Fill & Manual Entry Allowed:** <br>1. If the user selects "**Beneficial Owner**" from the field “**Role in the Company**”, they don’t need to enter their details again, their info is pre-filled. <br> 2. If there are **multiple Beneficial Owners**, the user can add more manually <br>-**Full Name** (Auto-filled if applicable, Otherwise Text Field - Required) <br> - **Date of Birth** (Auto-filled if applicable, Otherwise Datepicker - Required) <br>- **Citizenship** (Auto-filled if applicable, Otherwise Dropdown List – Required) <br>- **Politically Exposed Person** (Checkbox Yes/No – Mandatory, “No” pre-filled, Small popup or tooltip explaining why this information is needed.)| Mandatory| **+ Add another Beneficial Owner** (Allows multiple entries for additional owners)|
 
 ## Step 4: Last step for Company 
-* Progress Bar (4 of 4 steps, if choice of buyer type was company)
+* Progress Bar (4 of 4 steps, When the buyer type is Company)
 
 * Document Upload, Including:
 
