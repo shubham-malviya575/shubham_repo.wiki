@@ -15,7 +15,7 @@ _Actor(s): Buyer (Individual or Company Representative), System, Keycloak, KYC/K
 
 ### Main Flow Overview:  
 * Select Buyer Type (**Checkbox**): "Individual", "Company"
-* If the buyer type is an individual, please adhere to the following three steps for the onboarding process.
+* If the buyer type is an "**Individual**", please adhere to the following three steps for the onboarding process.
 
 ---  
 
