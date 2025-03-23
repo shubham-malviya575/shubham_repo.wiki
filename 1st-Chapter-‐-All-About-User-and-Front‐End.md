@@ -105,3 +105,12 @@ To authenticate and grant access to a registered user through a Keycloak mechani
    - **Manual Login:** A form for entering email and password.  
    - **Social Login (SSO):** Buttons like "Sign in with Google," "Sign in with Facebook," or "Sign in with Apple."  
 3. The user decides how to proceed (manual or social login options).  
+
+<ins>**Mockup**:</ins>  
+![0](https://github.com/user-attachments/assets/01fcac03-991f-474a-9c31-33a346c6beea)
+![1](https://github.com/user-attachments/assets/163d24a4-b6b9-4f10-a511-f1f7bced9c49)
+![2](https://github.com/user-attachments/assets/84eee3a9-ecab-4893-bb63-07d481408206)
+![image](https://github.com/user-attachments/assets/6ef2ae61-8a8b-455b-a4ec-7234d682e072)
+
+
+***
