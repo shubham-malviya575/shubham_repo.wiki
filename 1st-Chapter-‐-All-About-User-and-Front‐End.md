@@ -241,3 +241,53 @@ Provide the buyer with a consolidated transactions statement showing all money i
 5. The system displays the balance of the Wallet after the last transaction, highlighting the balance affected by the transaction (money balance or property balance), e.g., by color, bold font, or +/- signs.  
 6. The buyer cannot download the statement in MVP1 stage.  
 7. The buyer can download the statement in a standard format (e.g., PDF or CSV)
+
+---  
+# UC 13-5: Buyer Receives Income on the Platform from Rent  
+
+**Actor(s):** Buyer, System (Platform), Ledger  
+
+<ins>**Goal:**</ins>  
+Ensure the buyer receives rental income from their property shares into their Wallet.  
+
+<ins>**Preconditions:**</ins>  
+- The Buyer must have completed UC 14-1: Purchase shares of property or a project that later becomes a rental property, meaning the buyer must own shares in one or more properties generating rental income.  
+- The Buyer must meet UC 33-5: Change of ownership with principle "token vs money."  
+- The property rental contract is ACTIVE (if not, the Buyer will not receive rental income).  
+- The platform must calculate the buyer’s share of rental income based on the amount of their tokens (**ownership percentage, proportion**).  
+
+<ins>**Postconditions:**</ins>  
+- UC 33-15: Rental Income Distribution (deposited) to the Buyer as Token owner.  
+- UC 13-3: Rental income is demonstrated in the Buyer statement.  
+- The ledger is updated with distribution records.  
+
+**Note: Solutions related to business model:**  
+- It has been decided to distribute the rental income on the date of rental payment according to the rental contract, regardless of the actual receipt of the payment (to avoid questions from buyers like “where is my money?” or “what do you do to receive the rental payment debt”).  
+- The Platform assumes all utility costs, regardless of the property's rental status. To cover these costs, we should define the ratio of the division of rental income (see the handout of the business model).  
+
+<ins>**Main Flow:**</ins>  
+1. The buyer navigates to the **Transaction Statement** page, where they can observe the rental income distribution (detailed description in UC 13-3).  
+
+---  
+
+# UC 13-7: Money Transfer from Platform's Account to Buyer's Bank Account (EUR or USD)  
+
+**Actor(s):** Buyer, Business Manager (BM), Financial Institution, Platform  
+
+<ins>**Goal:**</ins>  
+Facilitate withdrawals of funds by the buyer from their Wallet to their personal bank account.  
+
+<ins>**Preconditions:**</ins>  
+- The buyer must have completed **UC 13-1 and UC 33-1**: Money transaction to the platform.  
+- The buyer must have sufficient funds in their Wallet.  
+- The buyer must have an approved (linked) EUR/USD bank account for withdrawals.  
+
+<ins>**Postconditions:**</ins>  
+- The funds are transferred to the buyer’s bank account.  
+- Information about the transfer is demonstrated in the statement (**UC 13-3**).  
+- The ledger is updated with records.  
+
+<ins>**Main Flow:**</ins>  
+1. The buyer selects **Withdraw Funds** and specifies the amount that is equal to or lower than the amount in their Wallet.  
+2. The front-end demonstrates the transfer (as per** UC 13-3**).  
+3. The front-end sends a command to the core system to transfer the funds to the buyer’s linked bank account.  
