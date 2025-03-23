@@ -114,3 +114,59 @@ To authenticate and grant access to a registered user through a Keycloak mechani
 
 
 ***
+# Block 12 Buyer Onboarding (Output - Verified Buyer, Wallet Created) and Moderation  
+
+## UC 12-1: Individual Onboarding as a Buyer  
+
+**Actor(s):** Buyer (Individual or Company Representative), System, Keycloak.
+
+<ins>**Goal:**</ins>  
+Ensure that only verified users proceed to the next stage (transfer money to the platform). Verified Buyers → Full investment privileges. Generate a Wallet that allows buyers to transfer funds to the platform. Enable buyers to track funds, invest in property tokens, and withdraw capital. Unverified Users → Limited access (can browse, but not invest/transfer money).  
+
+<ins>**Preconditions:**</ins>  
+- The user enters the platform KYC form.  
+
+<ins>**Postconditions:**</ins>  
+- Registered user is verified as a Buyer, and the Wallet is successfully created.  
+- The Buyer is allowed to send money to the platform.  
+- The Buyer gains access to buyer-specific features (e.g., Wallet statement, Platform’s IBAN, and everything that will be done while MVP1).  
+- Alternatively, the User is rejected.  
+- Alternatively, the User receives additional questions related to KYC-AML (UC 12-3).  
+
+<ins>**Flow:**</ins>  
+1. The registered user selects the **“Register as Buyer”** option.  
+2. The user provides personal details (first_name, middle_name (optional), last_name, occupation (list of dropdown: student, labour, manager, specialist), DOB, Citizenship, Address (street, city, state, postal_code, country), phone number (optionally multiple), Messenger (type), Source of money (salary). The list can be added and/or modified further.  
+3. The registered user submits the form.  
+4. A **“Thank You”** page is displayed.  
+5. If the KYC Status is Verified, the user receives notification about successful registration.  
+6. If verification fails, the user receives the rejection letter (from BM in MVP1).  
+7. If verification of the Buyer requires more information, the user receives the letter from BM with a list of additional documents (UC 42-1 Buyer's KYC/AML/Fraud Prevention Checks and Relationship Determination).  
+
+---  
+
+## UC 12-2: Company Onboarding as a Buyer  
+
+**Actor(s):** Buyer (Company, through Representative), System, Admin (for Manual Verification), Keycloak
+
+<ins>**Goal:**</ins>  
+KYB Verified Companies → Gain full investment privileges. A company-level Wallet is generated for fund deposits, withdrawals, and share purchases. This account is linked to the company and managed by authorized representatives.  
+
+<ins>**Preconditions:**</ins>  
+- The individual initiates the onboarding process but chooses the **“Add a Company as Buyer”** option.  
+
+<ins>**Postconditions:**</ins>  
+- Company and representatives are verified, and the Wallet of the Company is successfully created.  
+- The Buyer is allowed to send money to the platform.  
+- The user (company representative) gains access to buyer-specific features (e.g., Wallet statement, Platform’s IBAN, and everything that will be done while MVP1).  
+- Alternatively, the User is rejected.  
+- Alternatively, the User receives additional questions related to KYC-AML (UC 12-3).  
+
+<ins>**Flow:**</ins>  
+1. The registered user selects the **“Register as Buyer”** option and further selects the **“Add a Company as Buyer”** option.  
+2. Providing individual data is according to mockups for onboarding as a Buyer.  
+3. After the User provides Individual details, the process does not finish but continues with specific steps of company registration.  
+4. The user provides details of the company (name, registration code, etc. - the list is in mockups for onboarding).  
+5. The user submits the form.  
+6. If the KYB Status is Verified, the user receives notification about the successful registration of the company.  
+7. If verification fails, the user receives the rejection letter (from BM in MVP1).  
+8. If verification of the Buyer requires more information - the user receives the letter from BM with a List of additional documents UC 42-1 Buyer's KYC/AML/Fraud Prevention Checks and Relationship Determination.
