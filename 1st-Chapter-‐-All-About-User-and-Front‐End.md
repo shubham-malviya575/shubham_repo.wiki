@@ -17,7 +17,7 @@ Registered + KYC Verified + Capital on Platform | ✅ Can add tokens to the bask
 
 # Block 11 User Registration (Output - validated email of user): 
 
-## UC 11-1: Front page, List of available properties, Detailed view of particular property or project 
+# UC 11-1: Front page, List of available properties, Detailed view of particular property or project 
 
 **Actor(s):** User, System  
 
@@ -170,3 +170,74 @@ KYB Verified Companies → Gain full investment privileges. A company-level Wall
 6. If the KYB Status is Verified, the user receives notification about the successful registration of the company.  
 7. If verification fails, the user receives the rejection letter (from BM in MVP1).  
 8. If verification of the Buyer requires more information - the user receives the letter from BM with a List of additional documents UC 42-1 Buyer's KYC/AML/Fraud Prevention Checks and Relationship Determination.
+
+***
+
+# Block 13: Money Transactions and Monitoring (Self-Service)  
+
+## UC 13-1: Manual Money Transaction to Platform  
+
+**Actor(s):** Buyer (User), Financial Institution, System (Platform)  
+
+<ins>**Goal:**</ins>  
+Allow a user to manually transfer funds to their Wallet using various payment methods.  
+
+<ins>**Preconditions:**</ins>  
+- The platform supports manual bank transfers or other offline payment methods.  
+- The Buyer has passed the KYC/AML process, and the Wallet is registered and has a unique reference ID (refer to UC 12-1 Individual Onboarding, UC 12-2 Company Onboarding, UC 32-1, -2, -3 Support for Buyer Onboarding).  
+- The Buyer initiates to deposit into their Wallet (option 1) or to purchase a property (option 2).  
+
+<ins>**Postconditions:**</ins>  
+- The Buyer (optionally) notifies the Platform about the amount deposited.  
+- The Buyer initiates the manual transaction outside the platform (e.g., via a bank).  
+- The received money is reflected in the Buyer’s account (Individual or Company).  
+
+<ins>**Main Flow:**</ins>  
+1. The Buyer accesses payment information through **“Credit Wallet”** (option 1) or through **“Purchase a Property”** (option 2).  
+2. The Front End provides **detailed instructions for manual payment**.  
+3. The Front End displays **manual payment instructions**, including:  
+   - Money amount that the Buyer intends to transfer (optionally to put the transaction in “awaiting order” related to a particular Wallet).  
+   - Bank account details for the transfer.  
+   - Reference ID that must be included in the payment.  
+4. NB! In the case of Option 2, the process should logically combine the purchase of a property with providing detailed payment information.  
+5. The Buyer completes the payment manually outside the Platform.  
+6. The system updates the Buyer’s account balance in Self-Service.  
+
+---  
+
+## UC 13-3: Transactions Statement Without Filtering  
+
+**Actor(s):** Buyer, System (Platform), Ledger  
+
+<ins>**Goal:**</ins>  
+Provide the buyer with a consolidated transactions statement showing all money inflows and outflows, acquisitions, rental income, sale income, platform fees, and the balance of money and properties (including projects).  
+
+<ins>**Preconditions:**</ins>  
+- The buyer must have an active account on the platform (UC 12-1, -2 Buyer Onboarding).  
+- The buyer can make financial and operational transactions according to Blocks 13, 14.  
+
+<ins>**Postconditions:**</ins>  
+- The system demonstrates in the Front End recorded financial and operational transactions associated with the buyer’s **Wallet **and their activity in the Property (including projects) market.  
+- The buyer observes an unfiltered list of all transactions and up-to-date information for all transaction categories in their **Wallet**.  
+- Transactions include a detailed description and at least four columns with figures: inflows to Wallet, outflows from Wallet, balance of Wallet, and balance of acquisitions (highlighting which balance is influenced by the transaction).  
+
+<ins>**Main Flow:**</ins>  
+1. The buyer navigates to the **Transaction Statement** page.  
+2. The system displays the full list of transactions in chronological order, including:  
+   - Transaction date.  
+   - Description (e.g., "Rental Income", "Property Acquisition", etc.).  
+3. The system retrieves all transactions related to the buyer, including:  
+   - **Inflow Transactions:**  
+     - Deposited money from the Buyer’s bank account.  
+     - Rental income received.  
+     - Sale income from sold properties and projects.  
+   - **Outflow Transactions:**  
+     - Acquisitions of property and project shares.  
+     - Platform fees and charges.  
+     - Withdrawals from the platform.  
+4. For every transaction, the Buyer sees a transaction record with the following details for each property:  
+   - Description, e.g., “Rental Income for Property A” (Property name), with a link to the property/project.  
+   - Amount credited to/debited from the account.  
+5. The system displays the balance of the Wallet after the last transaction, highlighting the balance affected by the transaction (money balance or property balance), e.g., by color, bold font, or +/- signs.  
+6. The buyer cannot download the statement in MVP1 stage.  
+7. The buyer can download the statement in a standard format (e.g., PDF or CSV)
