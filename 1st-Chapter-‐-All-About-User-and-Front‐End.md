@@ -291,3 +291,81 @@ Facilitate withdrawals of funds by the buyer from their Wallet to their personal
 1. The buyer selects **Withdraw Funds** and specifies the amount that is equal to or lower than the amount in their Wallet.  
 2. The front-end demonstrates the transfer (as per** UC 13-3**).  
 3. The front-end sends a command to the core system to transfer the funds to the buyer’s linked bank account.  
+
+***
+# Block 14: Acquiring Shares of Property (Output - Shares of property successfully acquired either by pressing the “Purchase” button directly or through the Basket)
+## UC 14-1: Purchase Shares of Property or Project Stage YY from Token "Treasury" in Self-Service (Including Repurchase of Profits)  
+
+<ins>**Preconditions:**</ins>  
+- The Buyer is logged in.  
+- The Buyer has sufficient funds in their platform’s Wallet (refer to UC 13-1: Manual Money transaction to platform).  
+- The platform has available shares for purchase in the Token Treasury.  
+
+<ins>**Postconditions:**</ins>  
+- The Buyer successfully acquires shares of a property or project.  
+- The Buyer receives a confirmation of ownership (or rights to ownership, TBD).  
+
+<ins>**Main Flow:**</ins>  
+1. The Buyer navigates to a list of acquisition options.  
+2. The system displays available properties or project stages with active share offerings.  
+3. The Buyer selects the desired Property or Project Stage YY:  
+   - The Buyer chooses a property or project stage they wish to purchase.  
+   - The system displays details, including:  
+     - Share price.  
+     - Number of available shares.  
+     - Expected returns/profit model.  
+     - Conditions of earnings, exit, and contract terms.  
+
+4. Buyer Specifies Purchase Amount (can be **whole number and fraction** value) & Chooses Purchase Method:  
+   - The **Buyer inputs the number of shares** they wish to acquire.  
+   - The **system calculates the total cost** based on the selected shares.  
+   - The Buyer chooses **between two purchasing** options:  
+     - **a) Direct Purchase:**  
+       - The Buyer **presses the "Purchase" button** immediately.  
+       - The system prompts the Buyer to confirm or modify the purchase before proceeding.  
+     - **b) Basket Purchase:**  
+       - The Buyer **adds shares to the Basket** instead of purchasing immediately.  
+       - The Buyer reviews the Basket before proceeding.  
+       - The system presents basket details, allowing for edits or removal of shares before confirming the purchase.  
+
+5. **Transaction Processing:**  
+   - **After the Buyer confirms the purchase, the system reserves the shares for up to 2 minutes** to complete the payment process.  
+   - The system **re-checks share availability** at checkout before finalizing the transaction.  
+   - The platform **deducts the required amount** from the Buyer’s balance.  
+   - The system:  
+     - Processes the payment.  
+     - Generates a **share certificate or proof** of ownership.  
+     - Updates the Buyer’s account with the acquired shares.  
+
+<ins>**Variations & Exceptions:**</ins>  
+- **Insufficient Funds:** If the Buyer’s balance is insufficient, the system prompts them to add funds before completing the purchase.  
+- **Share Unavailability:** If selected shares are no longer available at checkout, the system notifies the Buyer and removes unavailable shares from the Basket.  
+- **Payment Failure:** If payment fails within the 2-minute reservation window due to network or transaction issues, the shares are returned to the Token Treasury but remain in the Buyer's Basket for another attempt.  
+- **System Error in Share Issuance:** If there is an internal system failure during share allocation, the system logs the issue and notifies the Buyer of the delay or retry option.  
+
+---  
+
+## UC 14-2: Demonstration of Information Related to Property or Project Including Status  
+
+<ins>**Preconditions:**</ins>  
+- The Buyer is logged in.  
+- The Buyer has completed at least one share purchase (refer to** UC 14-1**: Purchase SHARES of Property or Project Stage YY from Token "Treasury" in Self-Service).  
+- The Self-Service has the relevant property/project information.  
+
+<ins>**Postconditions:**</ins>  
+- The Buyer successfully views comprehensive information about a property or project.  
+- The system presents real-time or periodic updates on project progress/status.  
+- The Buyer can view financial insights and share value trends (if applicable).  
+
+<ins>**Main Flow:**</ins>  
+1. The Buyer accesses the **Self-Service Portal** (account dashboard) and selects a **Portfolio** view.  
+2. The system retrieves and displays relevant data (purchased shares).  
+3. **System Displays Key Information:** Similar to the landing page and property detailed page, with additional status and financial data:  
+   - Metadata from Inputs for Sprint 3 & 4.  
+   - Data related to ownership of shares.  
+   - Data related to previous earnings.  
+   - Data related to expected earnings.  
+
+4. **User Interacts with Data:**  
+   - The Buyer can filter properties and projects according to the landing page (all / properties / projects).  
+   
