@@ -15,9 +15,9 @@ Registered + KYC Verified + Capital on Platform | ✅ Can add tokens to the bask
 </html>
 
 ***
-# Block 11 User Registration (Output - validated email of user): 
+## Block 11 User Registration (Output - validated email of user): 
 
- # UC 11-1: Front page, List of available properties, Detailed view of particular property or project 
+# UC 11-1: Front page, List of available properties, Detailed view of particular property or project 
 
 **Actor(s):** User, System  
 
