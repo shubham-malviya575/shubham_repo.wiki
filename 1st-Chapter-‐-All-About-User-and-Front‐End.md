@@ -84,7 +84,7 @@ To guide unregistered users attempting to log in toward account registration thr
 7. An account is automatically created in Keycloak. 
 ---  
 
-# UC 11-3: Registered User Logging In  
+## UC 11-3: Registered User Logging In  
 
 **Actor(s):** Not Logged-in Registered User, System, Keycloak  
 
@@ -243,7 +243,7 @@ Provide the buyer with a consolidated transactions statement showing all money i
 7. The buyer can download the statement in a standard format (e.g., PDF or CSV)
 
 ---  
-# UC 13-5: Buyer Receives Income on the Platform from Rent  
+## UC 13-5: Buyer Receives Income on the Platform from Rent  
 
 **Actor(s):** Buyer, System (Platform), Ledger  
 
@@ -270,7 +270,7 @@ Ensure the buyer receives rental income from their property shares into their Wa
 
 ---  
 
-# UC 13-7: Money Transfer from Platform's Account to Buyer's Bank Account (EUR or USD)  
+## UC 13-7: Money Transfer from Platform's Account to Buyer's Bank Account (EUR or USD)  
 
 **Actor(s):** Buyer, Business Manager (BM), Financial Institution, Platform  
 
