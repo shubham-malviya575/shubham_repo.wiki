@@ -1,0 +1,107 @@
+
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>User Access Levels for Transfers</h1>
+
+User Type | Allowed Actions
+-- | --
+Unregistered User | ❌ Cannot transfer funds. Must register first. Can browse properties (no detailed info, no pricing - MVP2)
+Registered (No KYC, including KYC not started, KYC form not submitted, KYC pending) | ❌ Cannot transfer funds. View full property details. Must complete KYC verification.
+Registered + KYC Verified | ✅ Can transfer money to the platform, can add tokens to the basket, but cannot invest yet.
+Registered + KYC Verified + Capital on Platform | ✅ Can add tokens to the basket, can fully invest, trade, withdraw.
+
+</body></html><!--EndFragment-->
+</body>
+</html>
+
+
+# Block 11 User Registration (Output - validated email of user): 
+
+## UC 11-1: Front page, List of available properties, Detailed view of particular property or project 
+
+**Actor(s):** User, System  
+
+<ins>**Goal:**</ins> 
+Attract unregistered users to explore investment opportunities and encourage registration. Provide registered users access to property/project listings.  
+
+<ins>**Preconditions:**</ins>  
+- The user is not logged in to the system.  
+
+<ins>**Postconditions:**</ins>  
+- The user registers or logs in to gain access.  
+- The user initiates a share purchase of a property/project.  
+
+<ins>**Main Flow:**</ins>  
+1. The unregistered user lands on the front page, which has property/project listings.  
+2. The system detects unregistered status.  
+3. The user presses the button **“View Details.”**  
+4. The system navigates the user to the property detailed page.  
+5. The user can explore all the details about a particular property/project.  
+6. The user clicks **“Get Started,”** **“Purchase,”** or **“Login/Sign Up.”**  
+7. A registration/login prompt appears.  
+
+---  
+
+# UC 11-2: Unregistered User Registration  
+
+**Actor(s):** Unregistered User, System, Keycloak  
+
+<ins>**Goal:**</ins>  
+To guide unregistered users attempting to log in toward account registration through a Keycloak mechanism.  
+
+<ins>**Preconditions:**</ins>  
+- The user is not registered in the system.  
+- Keycloak is configured to allow manual registration and registration through social login (SSO) options (e.g., Google, Facebook, Apple).  
+- Keycloak is integrated with the system's login and registration flow.  
+
+<ins>**Postconditions:**</ins>  
+1. The user either:  
+   - Successfully registers manually by entering their details (email and password).  
+   - Chooses SSO, authenticates via an identity provider.  
+2. An account is created in Keycloak.  
+
+<ins>**Main Flow:**</ins>  
+1. The unregistered user lands on the page.  
+2. The system detects the unlogged status.  
+3. The user presses the button **“Get Started,”** **“Purchase,”** or **“Login/Sign Up.”**  
+4. A registration/login prompt appears; the system navigates the user to the registration page.  
+5. The front-end integrates with Keycloak and displays options for:  
+   - **Manual Registration:** A "Register" button leading to a form for entering email and password.  
+   - **Social Login (SSO):** Buttons like "Sign in with Google," "Sign in with Facebook," or "Sign in with Apple."  
+6. The user decides how to proceed:  
+
+   **Option 1: Manual Registration with email and password**  
+   - The user clicks the **"Register"** button and is redirected to the registration form.  
+   - The user enters their email and password, submits the form including terms/conditions, and accepts for newsletter/email subscriptions (e.g., “By creating an account, you agree to the Terms of Service…”).  
+   - After Keycloak verifies the email, the system redirects the user to the login page, where they can log in with their credentials.  
+
+   **Option 2: Registration through Social Login (SSO)**  
+   - The user selects a social login provider (e.g., "Sign in with Google," "Sign in with Facebook," or "Sign in with Apple").  
+   - Keycloak redirects the user to the provider's authentication page.  
+   - The user authenticates with the provider, and Keycloak retrieves their information (email and name).  
+   - There must be terms/conditions, acceptance for newsletter/email subscriptions (e.g., “By creating an account, you agree to the Terms of Service…”).  
+   - An account is automatically created in Keycloak. 
+7. An account is automatically created in Keycloak. 
+---  
+
+# UC 11-3: Registered User Logging In  
+
+**Actor(s):** Not Logged-in Registered User, System, Keycloak  
+
+<ins>**Goal:**</ins>  
+To authenticate and grant access to a registered user through a Keycloak mechanism. This ensures that only authorized users can access their accounts and interact with the platform's features, such as viewing more details of acquisition options (MVP2: and updating account settings according to UC 11-4).  
+
+<ins>**Preconditions:**</ins>  
+- The user is registered in the system (UC 11-2: Unregistered User Registration), but not logged in.  
+- Keycloak is configured to allow manual and social login options.  
+
+<ins>**Postconditions:**</ins>  
+- The user can access their accounts and interact with the platform's features, such as viewing more details of acquisition options.  
+- The user starts to register as a Buyer (creating a platform’s Wallet).  
+
+<ins>**Main Flow:**</ins>  
+1. The registered user navigates to the system's login page.  
+2. The front-end integrates with Keycloak and displays options for:  
+   - **Manual Login:** A form for entering email and password.  
+   - **Social Login (SSO):** Buttons like "Sign in with Google," "Sign in with Facebook," or "Sign in with Apple."  
+3. The user decides how to proceed (manual or social login options).  
