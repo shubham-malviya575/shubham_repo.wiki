@@ -5,7 +5,7 @@
 
 User Type | Allowed Actions
 -- | --
-Unregistered User | ❌ Cannot transfer funds. Must register first. Can browse properties (no detailed info, no pricing - MVP2)
+Unregistered User | ❌ Cannot transfer funds. Must register first. Can browse properties (no detailed info)
 Registered (No KYC, including KYC not started, KYC form not submitted, KYC pending) | ❌ Cannot transfer funds. View full property details. Must complete KYC verification.
 Registered + KYC Verified | ✅ Can transfer money to the platform, can add tokens to the basket, but cannot invest yet.
 Registered + KYC Verified + Capital on Platform | ✅ Can add tokens to the basket, can fully invest, trade, withdraw.
@@ -89,7 +89,7 @@ To guide unregistered users attempting to log in toward account registration thr
 **Actor(s):** Not Logged-in Registered User, System, Keycloak  
 
 <ins>**Goal:**</ins>  
-To authenticate and grant access to a registered user through a Keycloak mechanism. This ensures that only authorized users can access their accounts and interact with the platform's features, such as viewing more details of acquisition options (MVP2: and updating account settings according to UC 11-4).  
+To authenticate and grant access to a registered user through a Keycloak mechanism. This ensures that only authorized users can access their accounts and interact with the platform's features, such as viewing more details of acquisition options.
 
 <ins>**Preconditions:**</ins>  
 - The user is registered in the system (UC 11-2: Unregistered User Registration), but not logged in.  
