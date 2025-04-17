@@ -16,7 +16,7 @@ Ensure compliance by verifying the Buyer’s identity, conducting fraud checks, 
 5. The system creates a ticket in Odoo for manual Buyer review (approval or rejection).  
 
 <ins>**Postconditions:**</ins>  
-1. Approved Buyer gains access and a Wallet is created (MVP2 - based on additional information collected).  
+1. Approved Buyer gains access and a Wallet is created (**MVP2 - based on additional information collected**).  
 2. Rejected Buyers are blocked.  
 3. Compliance records are logged manually (MVP1 - for all buyers, MVP2 - for buyers who haven’t passed the automated KYC-KYB process).  
 4. UC 42-2 Manual Buyer account updating triggered if necessary.  
