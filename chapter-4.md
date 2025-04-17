@@ -185,3 +185,148 @@ To onboard a pre-selected real estate developer into the platform’s system, en
    - BM sets status to “Not Confirmed” or equivalent.  
 
 ---  
+# Block 44 Acquiring Shares of Property (Output - successfully acquired Share of property)  
+
+---  
+
+## UC 44-1: Coordinating the Agent (Backoffice Oversight of Third-Party Property Management - preparing, repair, cleaning)  
+
+**Actor(s):** Back Office Manager / Administrator, Third-Party Management Company, Odoo  
+
+<ins>**Goal:**</ins>  
+To enable the Backoffice team to effectively control and coordinate third-party property management services, ensuring tasks such as signing contracts with tenants, receiving rental payments, preparation, repair, and cleaning.  
+
+<ins>**Preconditions:**</ins>  
+- The property is registered in the system.  
+- A third-party management company is available and vetted.  
+
+<ins>**Postconditions:**</ins>  
+- The service is provided to the tenant locally.  
+- The property management task is completed, and payment is processed.  
+- Payment records are linked to the property card.  
+- All actions are traceable in Odoo.  
+
+<ins>**Main Flow:**</ins>  
+**Task Creation:**  
+1. Back Office staff receive a ticket (or reminder) that rental agreement is finished/begins.  
+2. Select a tenant needing service (e.g., signing or prolonging a contract).  
+3. Select a property needing service (e.g., preparing or cleaning).  
+4. Create a task request for agents detailing the scope, deadline, and priority.  
+
+**Agent Assignment and Notification:**  
+5. Backoffice assigns tasks to the agent connected with the particular property.  
+6. Agent receives task notification via app, ticket, or email (TBD).  
+7. Optionally, agent confirms or declines the task.  
+
+> *Note: Payment processing tasks are described in Block 43.*  
+
+**Execution & Progress Tracking:**  
+8. Agent performs the assigned task.  
+9. BM or agent (if they have an Odoo account) updates task status (e.g., "In Progress", "Completed").  
+10. Upload supporting documentation or images (e.g., before/after photos).  
+11. If agent flags an issue (e.g., unavailable materials), Backoffice assesses and updates or reschedules the task.  
+
+**Monitoring & Communication:**  
+12. BM monitors status in real-time.  
+13. Sends reminders or communicates with agent if delays occur.  
+
+**Task Completion & Validation:**  
+14. Once task is marked complete, BM reviews submissions.  
+15. Confirms quality and either marks task “Closed” or requests rework.  
+
+<ins>**BM Tasks in Odoo:**</ins>  
+- Define needed actions for tenant or property.  
+- Observe and re-assign vetted third-party management companies if needed.  
+- Review and approve scope of work and associated costs.  
+- Understand when service starts.  
+- Coordinate with tenant, agent, and third party if involved (e.g., plumber).  
+- Receive info about task completion and tenant satisfaction if applicable.  
+- Request and upload photos, videos, documents, invoices for accounting.  
+- Receive payment ticket from management company and register payment in Bank module.  
+- Verify and confirm payment in bank records.  
+- Log or attach payment record to property card for traceability.  
+
+---  
+
+## UC 44-2: Signing an Agreement with Tenants and Transferring Facility Management (e.g., renting, maintenance)  
+
+**Actor(s):** Tenant, Back Office Manager / Administrator, Third-Party Management Company, Odoo  
+
+<ins>**Goal:**</ins>  
+To ensure that only eligible tenants are onboarded through proper verification, a legally binding rental agreement is signed, and property management responsibilities are clearly defined and activated.  
+
+<ins>**Preconditions:**</ins>  
+- Property is available and listed in the system.  
+- Agent has been assigned to handle tenant acquisition.  
+- Terms for the rental agreement are defined.  
+
+<ins>**Postconditions:**</ins>  
+- Valid rental agreement is signed and stored.  
+- Deposit and prepayment for the defined period is received (see Block 43).  
+- Property is assigned for ongoing management.  
+- Tenant is onboarded and tenancy begins.  
+
+<ins>**Main Flow:**</ins>  
+
+### Tenant Acquisition  
+1. Agent finds and proposes a tenant for the property.  
+2. Alternatively, tenant is found through advertisement (rental web pages, etc.).  
+
+### Tenant Verification  
+3. Tenant’s basic information is submitted to the platform and/or to an agent.  
+4. BM reviews tenant data.  
+5. BM conducts background and solvency checks (e.g., credit, income, previous rental history).  
+6. If tenant passes, approval is granted to proceed.  
+
+### Agreement Preparation  
+7. BM prepares the lease agreement with property, tenant, and financial details based on the draft.  
+8. Agreement specifies whether the platform or a third-party company will provide services to the tenant and how facility management is organized.  
+
+### Agreement Signing  
+9. Agreement is sent digitally to the tenant and agent.  
+10. Tenant signs manually or electronically (depending on local regulations).  
+
+### Agreement Storage  
+11. Signed agreement is stored in Odoo.  
+12. If signed manually, agreement must be scanned and uploaded; the original should be received and properly stored by local subsidiary or HQ.  
+13. Rental terms and metadata are saved in tenant and property records.  
+
+### Facility Management Assignment  
+14. Responsibility for day-to-day property management (e.g., maintenance, rent collection) is assigned as per agreement:  
+    - Platform (in-house team), or  
+    - Third-party management company.  
+
+### Tenant Onboarding  
+15. Tenants receive welcome instructions, contacts, and platform access (if applicable), see UC 44-2a.  
+16. Management team is notified to begin active service.  
+
+<ins>**Alternative Flows:**</ins>  
+
+**Tenant Fails Solvency Check:**  
+- BM rejects the tenant proposal.  
+- Agent searches for a new tenant.  
+
+**Tenant Delays or Declines Signing and Payment (Deposit and Prepayment):**  
+- BM follows up or cancels onboarding (see Block 43).  
+
+<ins>**BM Tasks in Odoo:**</ins>  
+- Accept tenant’s ticket from agent or advertisement webpage.  
+- Create a new contact card for the tenant in Odoo.  
+- Fill in required fields:  
+  - Name  
+  - Address  
+  - Contact information  
+  - Identification document  
+  - Employment information  
+  - Bank account details  
+- Verify tenant background and proof of income (manual review or attached documents).  
+- MVP2: Generate and send Sumsub verification link to tenant.  
+- Update tenant’s status to “Confirmed” or “Cancelled.”  
+- Participate in negotiations and define specific rental contract conditions.  
+- Generate rental agreement and payment schedule (BM or third-party company).  
+  - If handled by third-party, BM reviews before proceeding.  
+- Forward agreement to assigned management company if applicable.  
+- Save signed agreement in tenant’s contact card and/or property record in Odoo.  
+- Receive or provide collection of manually signed agreement.  
+- Assure deposit and prepayment are received by platform (see Block 43).  
+--- 
