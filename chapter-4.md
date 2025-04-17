@@ -428,3 +428,216 @@ Ensure all offline property acquisitions initiated by AM are verified, documente
 - Finalize property details and change status to active (Post-Deal).  
 - Verify title and ownership transfer (Post-Deal), noting it may take time after deal closure.  
 ---
+## UC 44-4: Uploading a Property in Backoffice (Property Creation & Segmentation)  
+
+**Actors:**  
+- Back Office Manager (BM)  
+- Odoo System  
+
+<ins>**Goal:**</ins>  
+Ensure that each property is uploaded with accurate details and categorized correctly so it can be tracked, managed, and used in the appropriate business workflow (sales, leasing, or project development). Enable BM to create a new property record in the back office, enter all required data, and segment the property according to its intended purpose: for rent, development, or sale (MVP2).  
+
+<ins>**Preconditions:**</ins>  
+- Property documentation and details are available (address, size, legal status, etc.).  
+- Property can be in Pre-Deal or Post-Deal status (per UC 44-3).  
+- Property has been reviewed and is eligible for listing.  
+
+<ins>**Postconditions:**</ins>  
+- Property is successfully created and segmented in the back office system.  
+- Property is ready to be managed or listed based on its assigned purpose.  
+- All relevant documents and data are attached for future reference.  
+
+<ins>**Main Flow:**</ins>  
+
+### Create New Property Record  
+1. BM opens the back office and navigates to the Properties module.  
+2. BM creates a new property entry form.  
+
+### Enter Property Information  
+3. BM fills in:  
+   - Basic information (title, address, size, type)  
+   - Location details  
+   - Financial details  
+   - Asset sharing/tokenization info (if applicable)  
+   - Physical and structural info  
+   - Media and additional attachments  
+   *(Business Inputs for Sprints 3 & 4 reference “Property Onboarding & Metadata”)*  
+
+### Segment Property Purpose and Assign Tags  
+4. BM segments the property by purpose:  
+   - For rent  
+   - For development  
+   - For sale (MVP2)  
+5. BM assigns internal tags or status such as “Under Review,” “Available,” “Pending Development,” “Internal Only.”  
+6. BM assigns related team or manager if applicable.  
+
+### Save Property Record  
+7. BM saves the property, making it available for corresponding workflows (leasing, development planning, sale).  
+
+<ins>**Alternative Flows:**</ins>  
+
+**Missing Required Data:**  
+- BM is notified of missing mandatory fields and cannot save until complete.  
+
+**Segment Changed Later:**  
+- BM or other authorized users may update segmentation if the property’s intended use changes.  
+
+**Aborted Acquisition:**  
+- BM updates status to “Cancelled” and discontinues further processing.  
+
+<ins>**BM Tasks in Odoo (in conjunction with UC 44-3):**</ins>  
+- Click “Create New Property” in Properties module.  
+- Fill in property details: title, address, size, type, legal information, documents, etc.  
+- Segment the property: select intended use (rent, development, sale - MVP2).  
+- Attach relevant documentation and media.  
+- Assign internal tags/status and responsible teams or managers.  
+- Save the record.  
+---
+## UC 44-5: Uploading a Project or Project Stage in Backoffice (Project Creation)  
+
+**Actors:**  
+- Back Office Manager (BM)  
+- Odoo System  
+
+<ins>**Goal:**</ins>  
+To formally register a development project or project stage in the platform’s back office system, ensuring it is correctly linked, documented, and prepared for management throughout its lifecycle.  
+Enable BM to create and configure projects or stages, linking them to properties or the real estate development pipeline for tracking and management.  
+
+<ins>**Preconditions:**</ins>  
+- Basic information about the project or stage is available offline (e.g., type, timeline).  
+- For project stages beyond the initial one (stage 2 and onward), the associated property or real estate development is already registered in the system.  
+
+<ins>**Postconditions:**</ins>  
+- The project or project stage is successfully created and linked to the appropriate property or development workflow.  
+- All relevant details and documents are stored and accessible.  
+- The project or stage is available for monitoring by platform personnel.  
+
+<ins>**Main Flow:**</ins>  
+
+### Initiate New Project or Stage  
+1. BM navigates to the Properties module.  
+2. BM creates a new Project or adds a Project Stage depending on context.  
+
+### Enter Project Details  
+3. Enter:  
+   - Project name/title  
+   - Start date and estimated end date  
+   - Stage quantity and intervals (e.g., monthly, quarterly)  
+   - Financial details (contract cost, prepayment, stage funding, balance payments, taxes, connection costs, etc.)  
+   - Associated property or RE development (if available)  
+   - Project type (construction, renovation, feasibility study, etc.)  
+   - Description and scope  
+   - Responsible manager and team  
+
+### Segment by Stage (if applicable)  
+4. Add specific stages, milestones, or project phases (e.g., planning, design, permitting, construction, sale/rent preparation).  
+5. Assign dependencies or order of execution to stages.  
+
+### Attach Relevant Documentation  
+6. Attach permits, design files, financial projections, supplier contracts, and other relevant documents.  
+
+### Assign Status and Tags  
+7. Set status (e.g., “In Planning,” “Active,” “On Hold,” “Completed”).  
+8. Assign internal tags for filtering and reporting (if applicable and TBD).  
+
+### Save Project or Stage  
+9. Save project or stage record. It becomes visible and available for tracking, reporting, and collaboration.  
+
+<ins>**MVP2 Alternative Flows:**</ins>  
+
+**Incomplete Data:**  
+- BM is prompted to complete any required fields before saving the project or stage.  
+---
+## UC 44-6: Preparing the Property or Project Stage for Sharing to Tokens and Publishing on Front End  
+
+**Actors:**  
+- Back Office Manager (BM)  
+- Odoo System (source of asset metadata and status tracking)  
+
+<ins>**Goal:**</ins>  
+To transition a property or project stage into a tokenized investment product by defining share structure, pricing, and uploading all required metadata and media. This ensures the asset is fully prepared for distribution and trading on the platform’s Front End.  
+
+<ins>**Preconditions:**</ins>  
+- Property or project stage has been fully onboarded and validated in Odoo (see UC44-3 to UC44-5).  
+- Legal and financial reviews have been completed.  
+
+<ins>**Postconditions:**</ins>  
+- All required metadata and media files, including buyer briefs, have been added.  
+- Asset is ready for tokenization and can be published/listed on the Marketplace via the Front End.  
+
+<ins>**Main Flow (BM tasks in Odoo):**</ins>  
+1. BM navigates to the existing property or project stage record in the Properties module.  
+2. BM inputs Asset Sharing Parameters (see Business Input for Sprints 3 & 4 “Asset Sharing (Tokenization) Details”):  
+   - Property or Project stage cost (base valuation including costs and taxes), e.g., 190,000 USD.  
+   - Initial market price used for tokenization and publishing (including platform fees), e.g., 200,000 USD.  
+   - For projects, stage-based pricing model (dynamic share prices per stage), if applicable.  
+   - Maximum Token Supply (total tokens representing the property), e.g., 20,000 tokens.  
+   - Initial Token Price (value per token), e.g., 10 USD.  
+   - Currency used for valuation and transactions.  
+   - Expected market price at end of project development or property lifecycle, e.g., 390,000 USD.  
+   - Sale window (optional).  
+3. Once all data is entered, BM updates the asset status to **“Available for Publishing”**, making it eligible for tokenization and Front End publishing.  
+
+---  
+
+## UC 44-7: Sharing and Publishing Property or Project on the Platform for Selling Shares to Buyers  
+
+**Actors:**  
+- Back Office Manager (BM)  
+- Treasury Account (holds the created tokens on behalf of the platform)  
+- Core System (processes tokenization logic and updates the Ledger)  
+- Frontend Marketplace  
+
+<ins>**Goal:**</ins>  
+To facilitate the sale of tokenized shares for a property or project via the platform’s Marketplace, ensuring proper Treasury handling, internal publishing validation, and synchronized ownership records across systems.  
+
+<ins>**Preconditions:**</ins>  
+- Property or project stage is fully uploaded and marked **“Available for publishing”** (see UC44-3 through UC44-6).  
+- Treasury Account is available and properly configured to hold the initial token supply.  
+- All buyer-facing content (images, buyer briefs, documents) is complete and uploaded.  
+
+<ins>**Postconditions:**</ins>  
+- Tokens representing the property/project stage are created and allocated to the Treasury Account.  
+- Asset and share offerings are published on the Frontend Marketplace.  
+- Buyers can view, add shares to the basket, and purchase available shares.  
+
+<ins>**Main Flow:**</ins>  
+
+### 1. Submission for Publishing Approval  
+- BM1 accesses the registered property/project in the Odoo Properties module.  
+- BM1 submits the asset for internal publishing approval by BM2 (4-Eye Review).  
+
+### 2. Internal Validation and Confirmation by BM2  
+- BM2 receives a publishing review task in Odoo.  
+- BM2 verifies:  
+  - Tokenization parameters (from UC 44-6).  
+  - Buyer briefs and media (images, documents).  
+  - Legal and financial completeness.  
+- If all criteria are met:  
+  - BM2 finalizes publishing by pressing the designated action button (ensuring role separation between submitter and reviewer).  
+- If any information is missing:  
+  - BM2 completes or coordinates necessary updates before proceeding.  
+
+### 3. Publishing Shares on Marketplace  
+- After BM2’s approval, asset metadata, documents, pricing, and share supply are pushed to the Frontend Marketplace.  
+- Core system updates the asset status to **“Live for Purchase.”**  
+- The system syncs data to Core, which:  
+  - Registers the asset on the Ledger.  
+  - Divides the asset value into shares.  
+  - Allocates the full token supply to the configured Treasury Account.  
+  - Logs metadata (Property ID, share count, price, timestamp).  
+
+### 4. Buyer Experience on Frontend  
+Buyers can now:  
+- View the published asset.  
+- Review pricing, documents, and availability.  
+- Add desired shares to the basket.  
+- Proceed with purchase.  
+  (See UC 14-1: Purchase Shares of Property or Project Stage (1-..) from Token "Treasury" in Self-Service, including repurchase of profits).  
+
+<ins>**Validation Rule:**</ins>  
+- Only assets marked as **Published** can be tokenized. The system must not issue tokens for any property or project that has not been published.  
+
+<ins>**MVP2 Alternative Flows:**</ins>  
+- If tokenization parameters change after review, only BM1 (not BM2) can reconfigure and resubmit for approval.  
+- If validation fails, the asset remains in draft or pending status until resolved.  
