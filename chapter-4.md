@@ -9,22 +9,22 @@
 Ensure compliance by verifying the Buyer’s identity, conducting fraud checks, and determining their relationship with our Platform. The Buyer is either onboarded or rejected.  
 
 <ins>**Preconditions:**</ins>  
-1. UC 32-1 Support for Individual Buyer onboarding  
-2. UC 32-2 Support for Company Buyer onboarding  
-3. The Buyer has submitted an onboarding application with initial data.  
-4. Compliance checks (KYC/KYB/AML/Fraud) will be done manually.  
-5. The system creates a ticket in Odoo for manual Buyer review (approval or rejection).  
+- UC 32-1 Support for Individual Buyer onboarding  
+- UC 32-2 Support for Company Buyer onboarding  
+- The Buyer has submitted an onboarding application with initial data.  
+- Compliance checks (KYC/KYB/AML/Fraud) will be done manually.  
+- The system creates a ticket in Odoo for manual Buyer review (approval or rejection).  
 
 <ins>**Postconditions:**</ins>  
-1. Approved Buyer gains access and a Wallet is created (**MVP2 - based on additional information collected**).  
-2. Rejected Buyers are blocked.  
-3. Compliance records are logged manually (MVP1 - for all buyers, **MVP2 - for buyers who haven’t passed the automated KYC-KYB process**).  
-4. UC 42-2 Manual Buyer account updating triggered if necessary.  
+- Approved Buyer gains access and a Wallet is created (**MVP2 - based on additional information collected**).  
+- Rejected Buyers are blocked.  
+- Compliance records are logged manually (MVP1 - for all buyers, **MVP2 - for buyers who haven’t passed the automated KYC-KYB process**).  
+- UC 42-2 Manual Buyer account updating triggered if necessary.  
 
 <ins>**Main Flow:**</ins>  
 1. The system adds a ticket to Odoo for manual review by the BM.  
 2. MVP1: BM reviews manually (identity, business legitimacy, fraud risk, etc.)  
-3.** MVP2: The system determines flags based on automated KYC processes**.  
+3. **MVP2: The system determines flags based on automated KYC processes**.  
 4. The BM collects information from external resources, e.g., googling.  
 5. If required, BM requests additional documents from the Buyer.  
 6. If all checks are passed, the Buyer is approved, and their Wallet is created.  
@@ -38,7 +38,7 @@ Ensure compliance by verifying the Buyer’s identity, conducting fraud checks, 
 4. Upload documents to BO.  
 5. Accept or reject the buyer.  
 6. Alternatively, request additional information from the buyer.  
-7.** MVP2: View the provided data in Sumsub**.  
+7. **MVP2: View the provided data in Sumsub**.  
 8. **MVP2: Generate and send a new Sumsub verification link to the Buyer if needed**.  
 
 ---  
@@ -51,14 +51,14 @@ Ensure compliance by verifying the Buyer’s identity, conducting fraud checks, 
 Enable Back Office Managers to update the Buyer’s account information and ensure compliance with updated KYC/KYB/AML requirements. The Buyer’s profile is manually updated by BM based on the information provided by the Buyer.  
 
 <ins>**Preconditions:**</ins>  
-1. UC 32-1 Support for Individual Buyer onboarding  
-2. UC 32-2 Support for Company Buyer onboarding  
-3. Alternatively, UC 42-1 Buyer’s KYC/KYB/AML/Fraud Prevention Checks and Relationship Determination with requests for additional information for higher-risk Buyers and/or incomplete data for compliance.  
+- UC 32-1 Support for Individual Buyer onboarding  
+- UC 32-2 Support for Company Buyer onboarding  
+- Alternatively, UC 42-1 Buyer’s KYC/KYB/AML/Fraud Prevention Checks and Relationship Determination with requests for additional information for higher-risk Buyers and/or incomplete data for compliance.  
 
 <ins>**Postconditions:**</ins>  
-1. The Buyer’s updated information is verified, approved, and saved, or rejected if non-compliant.  
-2. The Buyer’s transactions are blocked if the updated information does not meet KYC/KYB/AML requirements.  
-3. If previously blocked for non-compliance, the Buyer’s transactions may be unblocked if the updated information now meets requirements.  
+- The Buyer’s updated information is verified, approved, and saved, or rejected if non-compliant.  
+- The Buyer’s transactions are blocked if the updated information does not meet KYC/KYB/AML requirements.  
+- If previously blocked for non-compliance, the Buyer’s transactions may be unblocked if the updated information now meets requirements.  
 
 <ins>**Main Flow:**</ins>  
 1. The system creates a ticket for BM, indicating Buyer **updates information and/or adds documents subject to manual control in Self-Service (MVP2)**, or responds with requested info/documents.  
