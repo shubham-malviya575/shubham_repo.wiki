@@ -18,13 +18,13 @@ Ensure compliance by verifying the Buyer’s identity, conducting fraud checks, 
 <ins>**Postconditions:**</ins>  
 1. Approved Buyer gains access and a Wallet is created (**MVP2 - based on additional information collected**).  
 2. Rejected Buyers are blocked.  
-3. Compliance records are logged manually (MVP1 - for all buyers, MVP2 - for buyers who haven’t passed the automated KYC-KYB process).  
+3. Compliance records are logged manually (MVP1 - for all buyers, **MVP2 - for buyers who haven’t passed the automated KYC-KYB process**).  
 4. UC 42-2 Manual Buyer account updating triggered if necessary.  
 
 <ins>**Main Flow:**</ins>  
 1. The system adds a ticket to Odoo for manual review by the BM.  
 2. MVP1: BM reviews manually (identity, business legitimacy, fraud risk, etc.)  
-3. MVP2: The system determines flags based on automated KYC processes.  
+3.** MVP2: The system determines flags based on automated KYC processes**.  
 4. The BM collects information from external resources, e.g., googling.  
 5. If required, BM requests additional documents from the Buyer.  
 6. If all checks are passed, the Buyer is approved, and their Wallet is created.  
@@ -38,14 +38,14 @@ Ensure compliance by verifying the Buyer’s identity, conducting fraud checks, 
 4. Upload documents to BO.  
 5. Accept or reject the buyer.  
 6. Alternatively, request additional information from the buyer.  
-7. MVP2: View the provided data in Sumsub.  
-8. MVP2: Generate and send a new Sumsub verification link to the Buyer if needed.  
+7.** MVP2: View the provided data in Sumsub**.  
+8. **MVP2: Generate and send a new Sumsub verification link to the Buyer if needed**.  
 
 ---  
 
 ## UC 42-2: Manual Buyer Account Updating  
 
-**Actor(s):** Buyer, System, Keycloak, MVP2: External KYC/KYB Provider  
+**Actor(s):** Buyer, System, Keycloak,** MVP2: External KYC/KYB Provider**  
 
 <ins>**Goal:**</ins>  
 Enable Back Office Managers to update the Buyer’s account information and ensure compliance with updated KYC/KYB/AML requirements. The Buyer’s profile is manually updated by BM based on the information provided by the Buyer.  
@@ -61,7 +61,7 @@ Enable Back Office Managers to update the Buyer’s account information and ensu
 3. If previously blocked for non-compliance, the Buyer’s transactions may be unblocked if the updated information now meets requirements.  
 
 <ins>**Main Flow:**</ins>  
-1. The system creates a ticket for BM, indicating Buyer updates information and/or adds documents subject to manual control in Self-Service (MVP2), or responds with requested info/documents.  
+1. The system creates a ticket for BM, indicating Buyer **updates information and/or adds documents subject to manual control in Self-Service (MVP2)**, or responds with requested info/documents.  
 2. BM verifies and validates the submitted details and/or documents.  
 3. BM navigates to the Buyer’s account settings or compliance management section.  
 4. BM updates Buyer’s information:  
@@ -320,7 +320,7 @@ To ensure that only eligible tenants are onboarded through proper verification, 
   - Employment information  
   - Bank account details  
 - Verify tenant background and proof of income (manual review or attached documents).  
-- MVP2: Generate and send Sumsub verification link to tenant.  
+- **MVP2: Generate and send Sumsub verification link to tenant**.  
 - Update tenant’s status to “Confirmed” or “Cancelled.”  
 - Participate in negotiations and define specific rental contract conditions.  
 - Generate rental agreement and payment schedule (BM or third-party company).  
@@ -435,7 +435,7 @@ Ensure all offline property acquisitions initiated by AM are verified, documente
 - Odoo System  
 
 <ins>**Goal:**</ins>  
-Ensure that each property is uploaded with accurate details and categorized correctly so it can be tracked, managed, and used in the appropriate business workflow (sales, leasing, or project development). Enable BM to create a new property record in the back office, enter all required data, and segment the property according to its intended purpose: for rent, development, or sale (MVP2).  
+Ensure that each property is uploaded with accurate details and categorized correctly so it can be tracked, managed, and used in the appropriate business workflow (sales, leasing, or project development). Enable BM to create a new property record in the back office, enter all required data, and segment the property according to its intended purpose: for rent, development, **or sale (MVP2)**.  
 
 <ins>**Preconditions:**</ins>  
 - Property documentation and details are available (address, size, legal status, etc.).  
@@ -467,7 +467,7 @@ Ensure that each property is uploaded with accurate details and categorized corr
 4. BM segments the property by purpose:  
    - For rent  
    - For development  
-   - For sale (MVP2)  
+   - **For sale (MVP2)**  
 5. BM assigns internal tags or status such as “Under Review,” “Available,” “Pending Development,” “Internal Only.”  
 6. BM assigns related team or manager if applicable.  
 
@@ -488,7 +488,7 @@ Ensure that each property is uploaded with accurate details and categorized corr
 <ins>**BM Tasks in Odoo (in conjunction with UC 44-3):**</ins>  
 - Click “Create New Property” in Properties module.  
 - Fill in property details: title, address, size, type, legal information, documents, etc.  
-- Segment the property: select intended use (rent, development, sale - MVP2).  
+- Segment the property: select intended use (rent, development, **sale - MVP2**).  
 - Attach relevant documentation and media.  
 - Assign internal tags/status and responsible teams or managers.  
 - Save the record.  
@@ -546,7 +546,7 @@ Enable BM to create and configure projects or stages, linking them to properties
 <ins>**MVP2 Alternative Flows:**</ins>  
 
 **Incomplete Data:**  
-- BM is prompted to complete any required fields before saving the project or stage.  
+- **BM is prompted to complete any required fields before saving the project or stage**.  
 ---
 ## UC 44-6: Preparing the Property or Project Stage for Sharing to Tokens and Publishing on Front End  
 
@@ -639,5 +639,5 @@ Buyers can now:
 - Only assets marked as **Published** can be tokenized. The system must not issue tokens for any property or project that has not been published.  
 
 <ins>**MVP2 Alternative Flows:**</ins>  
-- If tokenization parameters change after review, only BM1 (not BM2) can reconfigure and resubmit for approval.  
-- If validation fails, the asset remains in draft or pending status until resolved.  
+- **If tokenization parameters change after review, only BM1 (not BM2) can reconfigure and resubmit for approval**.
+- **If validation fails, the asset remains in draft or pending status until resolved.**
