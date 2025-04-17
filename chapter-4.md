@@ -330,3 +330,101 @@ To ensure that only eligible tenants are onboarded through proper verification, 
 - Receive or provide collection of manually signed agreement.  
 - Assure deposit and prepayment are received by platform (see Block 43).  
 --- 
+## UC 44-2a: Tenant Onboarding  
+
+**Objective:**  
+To onboard a confirmed tenant after agreement signing by providing necessary information, access, and linking them to the management team.  
+
+**Actor(s):**  
+Tenant, Back Office Manager / Administrator, Third-Party Management Company, Odoo  
+
+<ins>**Preconditions:**</ins>  
+- Tenant has passed all background, identity, and income checks (from UC 44-2).  
+- A valid, signed lease agreement is available and stored in the system.  
+- Deposit and prepayment are received (see Block 43).  
+- Rental unit is marked as available and linked to the tenant in Odoo.  
+- It is defined whether the platform or a third-party company will handle ongoing property management.  
+- A contact card with tenant’s personal and legal information has been created in the system.  
+
+<ins>**Postconditions:**</ins>  
+- Tenant is fully onboarded and linked to the management team.  
+- Communication channels and processes are established and operational.  
+
+<ins>**Main Flow:**</ins>  
+1. BM notifies the Agent that the tenant has signed the rental agreement and deposit/prepayment has been received.  
+2. BM creates or updates the tenant’s contact card in Odoo (if not done already).  
+3. BM gathers any missing information (e.g., passports of all family members).  
+4. BM enters final lease details: lease term, start date, rent amount.  
+5. BM links the tenant to the assigned property and management team.  
+6. BM provides tenants with welcome instructions, contact info, rules, platform access (if applicable).  
+7. Management company or internal team receives handover notification.  
+8. Ongoing services (maintenance, rent collection) begin under assigned manager.  
+
+<ins>**BM Tasks in Odoo:**</ins>  
+- Review that tenant has a signed agreement, prepayments done, and confirmed status.  
+- Finalize the tenant contact record with lease details (lease term, rent amount, start date, additional documents).  
+- Link the tenant to the property and assigned management team.  
+- Send a welcome package (house rules, contact info, move-in instructions).  
+- Coordinate start of service delivery by platform or third-party management company.  
+---  
+## UC 44-3: Offline Support for Property or Project Acquisition in Back Office  
+
+**Actors:**  
+- Back Office Manager (BM)  
+- Platform Internal Acquisition Manager (AM)  
+- Seller / Real Estate Developer  
+- Odoo System  
+
+<ins>**Goal:**</ins>  
+Ensure all offline property acquisitions initiated by AM are verified, documented, and accurately registered in the back office system to maintain transparency, traceability, and readiness for downstream processes (e.g., rent, development, resale). Support the internal acquisition process by enabling BM to assist before the deal (due diligence, verification) and after the deal (documentation, registration) through Odoo.  
+
+<ins>**Preconditions:**</ins>  
+- AM has identified a target property or project.  
+- Seller/Developer information and preliminary documentation are available.  
+- Initial negotiations are underway or completed.  
+
+<ins>**Postconditions:**</ins>  
+- Acquisition is recorded and confirmed in the back office.  
+- All legal and financial documents are received by AM/BM and stored in Odoo.  
+- Property status is updated to reflect readiness for next stages (resale, rental, development).  
+
+<ins>**Main Flow:**</ins>  
+
+### Pre-Deal Support by BM (offline activities recorded in Odoo)  
+1. AM and/or BM check background of seller or RE developer (identity, credibility, legal standing).  
+2. AM and/or BM review zoning, permits, land registry, legal compliance, and physical property condition.  
+3. AM and/or BM review preliminary agreements (e.g., reservation, notary agreements) ensuring legal and financial consistency.  
+4. BM supports execution of pre-sale documents via internal representatives if needed.  
+
+### Deal and Post-Deal Processing by BM  
+5. AM and/or BM and/or administrator confirm bank transfers or escrow settlements have been completed (see Block 43).  
+6. Receive acquisition confirmation from AM after contract signing; AM confirms deal finalization offline.  
+7. BM uploads supporting documentation: signed purchase agreement, title deed, proof of payment, due diligence reports, etc.  
+8. BM updates and records acquisition details (transaction specifics such as price, payment method, date, AM responsible).  
+9. BM updates Property status from Pre-Deal to Post-Deal (e.g., “Acquired”) — see UC 44-4.  
+10. BM adds detailed property/project info to Odoo record: type, location, size, ownership, etc.  
+11. BM assigns property to correct segment (resale, leasing, development).  
+12. Both AM and BM check title transfer and notarial filings to confirm legal ownership transfer; BM finalizes ownership info.  
+
+<ins>**Alternative Flows:**</ins>  
+
+**Incomplete Documentation:**  
+- BM sets property status to “Pending Documents.”  
+- Tracks pending items separately for Pre-Deal and Post-Deal stages.  
+
+**Aborted Acquisition:**  
+- BM updates status to “Cancelled.”  
+- No further action taken.  
+
+<ins>**BM-Specific Tasks in Odoo (in coordination with UC 44-4):**</ins>  
+- Create new property/project record (Pre-Deal).  
+- Verify seller/developer identity and reputation (Pre-Deal).  
+- Conduct due diligence on property/project (Pre-Deal).  
+- Review acquisition agreement (Pre-Deal).  
+- Record and confirm prepayments (Pre-Deal).  
+- Support agreement signing as needed (between Pre-Deal and Post-Deal).  
+- Record and confirm payments if needed (Post-Deal).  
+- Upload all acquisition-related documentation (Post-Deal).  
+- Finalize property details and change status to active (Post-Deal).  
+- Verify title and ownership transfer (Post-Deal), noting it may take time after deal closure.  
+---
